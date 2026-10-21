@@ -8,56 +8,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --navy:#1B3A57;
-    --navy-dark:#122a41;
-    --gold:#C9B037;
-    --cream:#F8F6F0;
-    --gray:#3E4A59;
-    --green:#0E7544;
-    --amber:#B8860B;
-    --red:#C8102E;
-    --line:#E4E0D3;
-    --card:#FFFFFF;
-    --radius:10px;
+    --navy:#1B3A57; --navy-dark:#122a41; --gold:#C9B037; --cream:#F8F6F0; --gray:#3E4A59;
+    --green:#0E7544; --amber:#B8860B; --red:#C8102E; --line:#E4E0D3; --card:#FFFFFF; --radius:10px;
   }
   *{box-sizing:border-box;}
-  body{
-    margin:0; background:var(--cream); color:var(--gray);
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    font-size:14px; line-height:1.5;
-  }
+  body{margin:0; background:var(--cream); color:var(--gray); font-family:'Inter',system-ui,-apple-system,sans-serif; font-size:14px; line-height:1.5;}
   h1,h2,h3,.mono-label{font-family:'Space Grotesk',sans-serif;}
   .mono{font-family:'IBM Plex Mono',monospace;}
 
-  /* ---------- Header ---------- */
-  header{
-    background:var(--navy); color:#fff;
-    padding:20px 28px; display:flex; align-items:center; justify-content:space-between;
-    flex-wrap:wrap; gap:14px;
-    border-bottom:3px solid var(--gold);
-  }
+  header{background:var(--navy); color:#fff; padding:20px 28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; border-bottom:3px solid var(--gold);}
   header .title-block h1{margin:0; font-size:20px; font-weight:700; letter-spacing:.2px;}
   header .title-block p{margin:4px 0 0; font-size:12.5px; color:#C9D2DC; font-family:'IBM Plex Mono',monospace;}
-  header .actions{display:flex; gap:10px; align-items:center;}
-  .btn{
-    border:none; border-radius:8px; padding:10px 16px; font-size:13.5px; font-weight:600;
-    cursor:pointer; font-family:'Inter',sans-serif; transition:opacity .15s;
-  }
+  header .actions{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+  .btn{border:none; border-radius:8px; padding:10px 16px; font-size:13.5px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; transition:opacity .15s;}
   .btn:hover{opacity:.88;}
   .btn-gold{background:var(--gold); color:var(--navy-dark);}
   .btn-outline{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.4);}
   .btn-sm{padding:6px 12px; font-size:12.5px;}
+  .me-chip{font-size:12px; color:#C9D2DC; font-family:'IBM Plex Mono',monospace;}
 
   main{max-width:1180px; margin:0 auto; padding:26px 20px 60px;}
   .status-line{font-size:12.5px; color:#8A8577; margin-bottom:18px; font-family:'IBM Plex Mono',monospace;}
   .status-line.err{color:var(--red);}
 
-  /* ---------- KPI row ---------- */
   .kpi-row{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:28px;}
-  .kpi-card{
-    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px 18px; position:relative; overflow:hidden;
-  }
+  .kpi-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; position:relative; overflow:hidden;}
   .kpi-card .label{font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:#8A8577; font-weight:600;}
   .kpi-card .value{font-size:28px; font-weight:700; font-family:'Space Grotesk',sans-serif; color:var(--navy); margin-top:4px;}
   .kpi-card .sub{font-size:12px; color:#8A8577; margin-top:2px;}
@@ -65,63 +40,37 @@
   .kpi-card.accent-red .value{color:var(--red);}
   .kpi-card.accent-gold .value{color:var(--amber);}
 
-  /* ---------- Section shell ---------- */
   section{margin-bottom:32px;}
-  section > h2{
-    font-size:15px; font-weight:700; color:var(--navy); margin:0 0 4px;
-    display:flex; align-items:center; gap:8px;
-  }
+  section > h2{font-size:15px; font-weight:700; color:var(--navy); margin:0 0 4px; display:flex; align-items:center; gap:8px;}
   section > .desc{font-size:12.5px; color:#8A8577; margin:0 0 14px;}
   .panel{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px;}
 
-  /* ---------- Weekly Ledger Strip (signature element) ---------- */
   .ledger-strip{display:flex; gap:14px; overflow-x:auto; padding:6px 2px 14px;}
-  .ledger-chip{
-    flex:0 0 auto; width:104px; text-align:center; cursor:pointer;
-    border:1px solid transparent; border-radius:10px; padding:10px 6px;
-    transition:border-color .15s, background .15s;
-  }
+  .ledger-chip{flex:0 0 auto; width:104px; text-align:center; cursor:pointer; border:1px solid transparent; border-radius:10px; padding:10px 6px; transition:border-color .15s, background .15s;}
   .ledger-chip:hover{background:#FBFAF6;}
   .ledger-chip.active{border-color:var(--gold); background:#FFFDF4;}
-  .ring{
-    width:58px; height:58px; border-radius:50%; margin:0 auto 8px;
-    display:flex; align-items:center; justify-content:center; position:relative;
-  }
-  .ring::before{
-    content:''; position:absolute; inset:6px; background:var(--card); border-radius:50%;
-  }
+  .ring{width:58px; height:58px; border-radius:50%; margin:0 auto 8px; display:flex; align-items:center; justify-content:center; position:relative;}
+  .ring::before{content:''; position:absolute; inset:6px; background:var(--card); border-radius:50%;}
   .ring span{position:relative; font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; color:var(--navy);}
   .ledger-chip .wk{font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:600; color:var(--navy);}
   .ledger-chip .cnt{font-size:11px; color:#8A8577; margin-top:2px;}
 
-  /* ---------- Tables ---------- */
   table{width:100%; border-collapse:collapse; font-size:13px;}
-  th{
-    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em;
-    color:#8A8577; font-weight:600; padding:8px 10px; border-bottom:2px solid var(--line);
-  }
+  th{text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:#8A8577; font-weight:600; padding:8px 10px; border-bottom:2px solid var(--line);}
   td{padding:10px 10px; border-bottom:1px solid var(--line); vertical-align:middle;}
   tr:last-child td{border-bottom:none;}
   .delta{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:12.5px;}
-  .delta.up{color:var(--green);}
-  .delta.down{color:var(--red);}
-  .delta.flat{color:#8A8577;}
+  .delta.up{color:var(--green);} .delta.down{color:var(--red);} .delta.flat{color:#8A8577;}
   .bar-track{background:var(--line); border-radius:4px; height:6px; width:100%; overflow:hidden;}
   .bar-fill{height:100%; background:var(--navy); border-radius:4px;}
-
-  .badge{
-    display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600;
-    font-family:'IBM Plex Mono',monospace;
-  }
+  .badge{display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; font-family:'IBM Plex Mono',monospace;}
   .badge.co2{background:#FFF3D6; color:var(--amber);}
   .badge.co3{background:#FBE1E4; color:var(--red);}
 
   .two-col{display:grid; grid-template-columns:1.3fr 1fr; gap:16px; align-items:start;}
   @media (max-width:820px){.two-col{grid-template-columns:1fr;} .kpi-row{grid-template-columns:1fr 1fr;}}
-
   .empty-note{color:#8A8577; font-size:13px; padding:10px 2px;}
 
-  /* ---------- Meeting log accordion ---------- */
   .meeting-item{border-bottom:1px solid var(--line); padding:12px 2px;}
   .meeting-item:last-child{border-bottom:none;}
   .meeting-head{display:flex; justify-content:space-between; align-items:center; cursor:pointer; gap:10px;}
@@ -132,49 +81,31 @@
   .meeting-body .row{margin-bottom:6px;}
   .meeting-body .k{color:#8A8577; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; font-weight:600;}
 
-  /* ---------- Modal ---------- */
-  .overlay{
-    display:none; position:fixed; inset:0; background:rgba(19,30,42,.55);
-    align-items:center; justify-content:center; z-index:50; padding:20px;
-  }
+  .overlay{display:none; position:fixed; inset:0; background:rgba(19,30,42,.55); align-items:center; justify-content:center; z-index:50; padding:20px;}
   .overlay.open{display:flex;}
-  .modal{background:#fff; border-radius:12px; padding:24px; width:100%; max-width:460px;}
+  .modal{background:#fff; border-radius:12px; padding:24px; width:100%; max-width:460px; max-height:92vh; overflow-y:auto;}
   .modal h3{margin:0 0 4px; color:var(--navy);}
   .modal p.hint{margin:0 0 16px; font-size:12.5px; color:#8A8577;}
   .field{margin-bottom:14px;}
   .field label{display:block; font-size:12px; font-weight:600; color:var(--gray); margin-bottom:5px;}
-  .field input, .field textarea{
-    width:100%; border:1px solid var(--line); border-radius:8px; padding:9px 11px;
-    font-family:'Inter',sans-serif; font-size:13.5px; resize:vertical;
-  }
+  .field input, .field textarea, .field select{width:100%; border:1px solid var(--line); border-radius:8px; padding:9px 11px; font-family:'Inter',sans-serif; font-size:13.5px; resize:vertical; background:#fff;}
   .modal-actions{display:flex; justify-content:flex-end; gap:10px; margin-top:8px;}
   .btn-plain{background:none; border:none; color:#8A8577; font-size:13.5px; cursor:pointer;}
   .pic-chips{display:flex; flex-wrap:wrap; gap:6px;}
-  .pic-chip{
-    display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:20px;
-    padding:5px 10px 5px 5px; font-size:12.5px; cursor:pointer; background:#fff; transition:all .15s;
-  }
+  .pic-chip{display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:20px; padding:5px 10px 5px 5px; font-size:12.5px; cursor:pointer; background:#fff; transition:all .15s;}
   .pic-chip:hover{border-color:var(--gold);}
   .pic-chip.sel{background:var(--navy); border-color:var(--navy); color:#fff;}
-  .pic-chip .av{
-    width:20px; height:20px; border-radius:50%; background:var(--gold); color:var(--navy-dark);
-    font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;
-  }
+  .pic-chip .av{width:20px; height:20px; border-radius:50%; background:var(--gold); color:var(--navy-dark); font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
   .pic-chip.sel .av{background:#fff; color:var(--navy);}
 
-  /* ---------- View tabs (Team / BOD) ---------- */
   .view-tabs{max-width:1180px; margin:0 auto; padding:14px 20px 0; display:flex; gap:4px;}
-  .vtab{
-    background:none; border:none; padding:10px 16px; font-size:13.5px; font-weight:600;
-    color:#8A8577; cursor:pointer; border-bottom:3px solid transparent;
-    font-family:'Space Grotesk',sans-serif; border-radius:8px 8px 0 0;
-  }
+  .vtab{background:none; border:none; padding:10px 16px; font-size:13.5px; font-weight:600; color:#8A8577; cursor:pointer; border-bottom:3px solid transparent; font-family:'Space Grotesk',sans-serif; border-radius:8px 8px 0 0;}
   .vtab.active{color:var(--navy); border-bottom-color:var(--gold);}
   .vtab:hover{color:var(--navy); background:#FBFAF6;}
 
-  /* ---------- BOD task rows ---------- */
   .bod-row{border-bottom:1px solid var(--line); padding:12px 2px;}
   .bod-row:last-child{border-bottom:none;}
+  .bod-row.pend{opacity:.65;}
   .bod-row-main{display:flex; gap:10px; align-items:flex-start;}
   .bod-row-main input[type=checkbox]{margin-top:3px; width:16px; height:16px; flex-shrink:0; cursor:pointer;}
   .bod-row-body{flex:1; min-width:0;}
@@ -196,29 +127,20 @@
   .bod-cmt-input{display:flex; gap:6px; margin-top:8px;}
   .bod-cmt-input input{flex:1; border:1px solid var(--line); border-radius:6px; padding:6px 9px; font-size:12.5px; font-family:'Inter',sans-serif;}
 
-  .result-box{
-    margin-top:14px; padding:12px 14px; background:#FBFAF6; border:1px solid var(--line);
-    border-radius:8px; font-size:12.5px; max-height:180px; overflow-y:auto;
-  }
+  .result-box{margin-top:14px; padding:12px 14px; background:#FBFAF6; border:1px solid var(--line); border-radius:8px; font-size:12.5px; max-height:180px; overflow-y:auto;}
 
-  /* ============================================================
-     ✅ v12 — TASK TUẦN NÀY (thao tác trực tiếp trong biên bản họp)
-     ============================================================ */
-  .wt-toolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px;
-    padding-bottom:12px; border-bottom:1px solid var(--line);}
-  .wt-chip{font-size:12px; padding:5px 12px; border-radius:20px; border:1px solid var(--line);
-    background:#fff; color:#8A8577; cursor:pointer; font-weight:500;}
+  .wt-toolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line);}
+  .wt-chip{font-size:12px; padding:5px 12px; border-radius:20px; border:1px solid var(--line); background:#fff; color:#8A8577; cursor:pointer; font-weight:500;}
   .wt-chip.on{background:var(--navy); color:#fff; border-color:var(--navy);}
-  .wt-toolbar select{border:1px solid var(--line); border-radius:8px; padding:5px 9px;
-    font-size:12px; font-family:'Inter',sans-serif; color:var(--gray); background:#fff;}
+  .wt-toolbar select{border:1px solid var(--line); border-radius:8px; padding:5px 9px; font-size:12px; font-family:'Inter',sans-serif; color:var(--gray); background:#fff;}
   .wt-count{font-size:11.5px; color:#8A8577; font-family:'IBM Plex Mono',monospace; margin-left:auto;}
 
-  .wt-row{display:flex; gap:10px; align-items:flex-start; padding:11px 12px; margin-bottom:7px;
-    border:1px solid var(--line); border-left:4px solid #D9D4C4; border-radius:9px; background:#fff;}
-  .wt-row.done{background:#F1F8F3; border-left-color:var(--green);}     /* ✅ Hoàn thành */
-  .wt-row.fail{background:#FBF2F3; border-left-color:#9B7B7F;}          /* ❌ Không thành công */
-  .wt-row.ov{border-left-color:var(--red); background:#FDF7F7;}         /* ⚠ Quá hạn */
-  .wt-row.confirm{border-left-color:var(--gold); background:#FDFBF2;}   /* Chờ xác nhận */
+  .wt-row{display:flex; gap:10px; align-items:flex-start; padding:11px 12px; margin-bottom:7px; border:1px solid var(--line); border-left:4px solid #D9D4C4; border-radius:9px; background:#fff;}
+  .wt-row.done{background:#F1F8F3; border-left-color:var(--green);}
+  .wt-row.fail{background:#FBF2F3; border-left-color:#9B7B7F;}
+  .wt-row.ov{border-left-color:var(--red); background:#FDF7F7;}
+  .wt-row.confirm{border-left-color:var(--gold); background:#FDFBF2;}
+  .wt-row.pend{opacity:.65;}
   .wt-row input[type=checkbox]{margin-top:3px; width:16px; height:16px; flex-shrink:0; cursor:pointer;}
   .wt-body{flex:1; min-width:0;}
   .wt-title{font-size:13.5px; font-weight:600; color:var(--gray); line-height:1.4; word-break:break-word;}
@@ -226,6 +148,7 @@
   .wt-meta{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:5px;}
   .wt-meta span{font-size:10.5px; padding:2px 8px; border-radius:8px; background:var(--cream); color:#8A8577;}
   .wt-meta .pic{background:#E8EEF5; color:var(--navy);}
+  .wt-meta .cf{background:#FFF8E1; color:var(--amber);}
   .wt-meta .dl.ov{background:#FBE1E4; color:var(--red); font-weight:600;}
   .wt-meta .dl.soon{background:#FFF3D6; color:var(--amber); font-weight:600;}
   .wt-pill{font-size:10.5px; padding:2px 9px; border-radius:8px; font-weight:600;}
@@ -234,11 +157,12 @@
   .wt-pill.confirm{background:#FFF3D6; color:var(--amber);}
   .wt-pill.done{background:#DCEFE3; color:var(--green);}
   .wt-pill.fail{background:#FBE1E4; color:var(--red);}
-  .wt-acts{display:flex; gap:2px; flex-shrink:0;}
-  .wt-acts button{background:none; border:1px solid transparent; cursor:pointer; font-size:13px;
-    color:#8A8577; padding:3px 6px; border-radius:6px;}
+  .wt-acts{display:flex; gap:2px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end;}
+  .wt-acts button{background:none; border:1px solid transparent; cursor:pointer; font-size:13px; color:#8A8577; padding:3px 6px; border-radius:6px;}
   .wt-acts button:hover{background:var(--cream); color:var(--navy);}
-  .wt-acts button.on{background:var(--navy); color:#fff;}
+  .wt-acts .wt-ok{background:#DCEFE3; color:var(--green); font-size:11.5px; font-weight:600;}
+  .wt-acts .wt-back{background:#FFF3D6; color:var(--amber); font-size:11.5px; font-weight:600;}
+  .retry-btn{font-size:11px; border:1px solid var(--red); background:#FBE1E4; color:var(--red); border-radius:8px; padding:2px 8px; cursor:pointer; font-weight:600;}
 
   .wt-panel{margin-top:9px; background:var(--cream); border-radius:8px; padding:10px;}
   .wt-sub{display:flex; gap:8px; align-items:flex-start; padding:5px 0; border-bottom:1px dashed var(--line);}
@@ -248,11 +172,9 @@
   .wt-sub .tx.strike{text-decoration:line-through; color:#A9A496;}
   .wt-sub .sm{font-size:10.5px; color:#8A8577; white-space:nowrap;}
   .wt-inline{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;}
-  .wt-inline input,.wt-inline select{border:1px solid var(--line); border-radius:6px; padding:6px 9px;
-    font-size:12.5px; font-family:'Inter',sans-serif;}
+  .wt-inline input,.wt-inline select{border:1px solid var(--line); border-radius:6px; padding:6px 9px; font-size:12.5px; font-family:'Inter',sans-serif;}
   .wt-inline input[type=text]{flex:1; min-width:150px;}
-  .wt-cmt{display:flex; justify-content:space-between; gap:8px; font-size:12px; padding:5px 0;
-    border-bottom:1px solid var(--line);}
+  .wt-cmt{display:flex; justify-content:space-between; gap:8px; font-size:12px; padding:5px 0; border-bottom:1px solid var(--line);}
   .wt-cmt:last-of-type{border-bottom:none;}
   .wt-cmt .ca{font-weight:600; color:var(--navy);}
   .wt-cmt .ctm{color:#8A8577; font-size:10.5px; white-space:nowrap;}
@@ -260,31 +182,23 @@
   .wt-legend{display:flex; gap:12px; flex-wrap:wrap; font-size:11px; color:#8A8577; margin-top:12px;}
   .wt-legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px;}
 
-  /* Việc trong lead */
   .lt-row{display:flex; gap:10px; align-items:flex-start; padding:9px 2px; border-bottom:1px solid var(--line);}
   .lt-row:last-child{border-bottom:none;}
   .lt-row .tx{flex:1; font-size:13px;}
   .lt-row .tx.strike{text-decoration:line-through; color:#A9A496;}
   .lt-row .lead{font-size:11px; color:var(--navy); font-weight:600;}
 
-  /* ---------- v2: Toast ---------- */
   #toastBox{position:fixed; bottom:20px; right:20px; z-index:9999; display:flex; flex-direction:column; gap:8px; max-width:340px;}
-  .toast-item{background:var(--navy); color:#fff; padding:10px 14px; border-radius:8px; font-size:12.5px;
-    box-shadow:0 4px 14px rgba(0,0,0,.2); opacity:1; transform:translateY(0); transition:opacity .25s, transform .25s;}
+  .toast-item{background:var(--navy); color:#fff; padding:10px 14px; border-radius:8px; font-size:12.5px; box-shadow:0 4px 14px rgba(0,0,0,.2); opacity:1; transform:translateY(0); transition:opacity .25s, transform .25s;}
   .toast-item.err{background:var(--red);}
   .toast-item.out{opacity:0; transform:translateY(8px);}
-
-  /* ---------- v2: trạng thái đang lưu (chặn double-click) ---------- */
   .busy{opacity:.5; cursor:wait !important; pointer-events:none;}
-
-  /* ---------- v2: nút sửa/xoá nhỏ trong subtask & comment ---------- */
   .icon-btn{border:none; background:transparent; cursor:pointer; font-size:11px; padding:0 2px; opacity:.6; vertical-align:-1px;}
   .icon-btn:hover{opacity:1;}
   .fi-sm{font-size:12px; padding:5px 8px; border:1px solid var(--line); border-radius:6px; font-family:'Inter',sans-serif;}
   .wt-sub-edit, .wt-cmt-edit{display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:4px 0;}
   .wt-sub-edit .fi-sm:first-child, .wt-cmt-edit .fi-sm{flex:1; min-width:120px;}
   .bod-sub-panel{margin-top:8px; padding-top:8px; border-top:1px dashed var(--line);}
-  .bod-row .icon-btn{font-size:11px;}
 </style>
 </head>
 <body>
@@ -293,10 +207,10 @@
 <header>
   <div class="title-block">
     <h1>DGM Weekly Meeting &amp; Task Tracker</h1>
-    <p>Team Sales &amp; BOD — Denis G.M. / Ayam Brand Vietnam</p>
+    <p>Team Sales &amp; BOD — Denis G.M. / Ayam Brand Vietnam <span class="me-chip" id="meChip"></span></p>
   </div>
   <div class="actions">
-    <a href="index.html" class="btn btn-outline btn-sm" style="text-decoration:none; display:inline-flex; align-items:center;">← Về CRM</a>
+    <a href="index.html" class="btn btn-outline btn-sm" id="backLink" style="text-decoration:none; display:inline-flex; align-items:center;">← Về CRM</a>
     <button class="btn btn-outline btn-sm" id="refreshBtn">↻ Làm mới</button>
     <button class="btn btn-gold" id="startMeetingBtn">+ Bắt đầu họp tuần này</button>
     <button class="btn btn-outline btn-sm" id="addBODTaskBtn" style="display:none;">+ Thêm việc cần làm</button>
@@ -341,11 +255,12 @@
 
   <section>
     <h2>Task tuần này — <span id="wtWeekLabel" class="mono"></span></h2>
-    <p class="desc">Toàn bộ task của tuần đang chọn. Tick để đóng task, ➕ thêm subtask, 💬 ghi chú cập nhật, 📅 đổi deadline — lưu thẳng vào CRM.</p>
+    <p class="desc">Tick để kết thúc task (người tạo / Manager kết thúc ngay; người khác tick → chờ người tạo xác nhận). ➕ subtask, 💬 ghi chú, 📅 deadline — lưu thẳng vào CRM.</p>
     <div class="panel">
       <div class="wt-toolbar">
         <button class="wt-chip on" data-f="all">Tất cả</button>
         <button class="wt-chip" data-f="open">Chưa xong</button>
+        <button class="wt-chip" data-f="confirm">Chờ xác nhận</button>
         <button class="wt-chip" data-f="done">Hoàn thành</button>
         <button class="wt-chip" data-f="overdue">Quá hạn</button>
         <select id="wtPicFilter"><option value="all">Mọi người phụ trách</option></select>
@@ -358,7 +273,7 @@
         <span><i style="background:var(--gold)"></i>Chờ xác nhận</span>
         <span><i style="background:var(--green)"></i>Hoàn thành</span>
         <span><i style="background:var(--red)"></i>Quá hạn</span>
-        <span><i style="background:#9B7B7F"></i>Không thành công</span>
+        <span><i style="background:#9B7B7F"></i>Không thành công / Hủy</span>
       </div>
     </div>
   </section>
@@ -414,7 +329,7 @@
     </div>
     <div class="field">
       <label>Người tạo</label>
-      <input type="text" id="fCreatedBy" placeholder="Quý">
+      <input type="text" id="fCreatedBy">
     </div>
     <div class="modal-actions">
       <button class="btn-plain" id="cancelModal">Huỷ</button>
@@ -429,22 +344,10 @@
   <div class="modal">
     <h3>Bắt đầu họp BOD</h3>
     <p class="hint">Hệ thống sẽ tự quét toàn bộ việc chưa Done từ các họp BOD trước, +1 carry-over.</p>
-    <div class="field">
-      <label>Ngày họp</label>
-      <input type="date" id="bodDate">
-    </div>
-    <div class="field">
-      <label>Người tham dự (BOD)</label>
-      <input type="text" id="bodAttendees" placeholder="VD: CEO, GĐ Kinh doanh, GĐ Tài chính... (cách nhau bằng dấu phẩy)">
-    </div>
-    <div class="field">
-      <label>Quyết định chính trong buổi họp</label>
-      <textarea id="bodDecisions" rows="3" placeholder="VD: Duyệt ngân sách Q3; yêu cầu báo cáo GM hàng tháng..."></textarea>
-    </div>
-    <div class="field">
-      <label>Người tạo</label>
-      <input type="text" id="bodCreatedBy">
-    </div>
+    <div class="field"><label>Ngày họp</label><input type="date" id="bodDate"></div>
+    <div class="field"><label>Người tham dự (BOD)</label><input type="text" id="bodAttendees" placeholder="VD: CEO, GĐ Kinh doanh, GĐ Tài chính... (cách nhau bằng dấu phẩy)"></div>
+    <div class="field"><label>Quyết định chính trong buổi họp</label><textarea id="bodDecisions" rows="3" placeholder="VD: Duyệt ngân sách Q3; yêu cầu báo cáo GM hàng tháng..."></textarea></div>
+    <div class="field"><label>Người tạo</label><input type="text" id="bodCreatedBy"></div>
     <div class="modal-actions">
       <button class="btn-plain" id="bodCancelModal">Huỷ</button>
       <button class="btn btn-gold" id="bodSubmitMeeting">Tạo & Quét carry-over</button>
@@ -453,51 +356,35 @@
   </div>
 </div>
 
-<!-- Modal: Add/Edit BOD Task -->
+<!-- Modal: Add Team Task -->
 <div class="overlay" id="wtOverlay">
   <div class="modal">
     <h3 id="wtModalTitle">Thêm task tuần này</h3>
-    <p class="hint">Task sẽ được gắn vào tuần đang chọn và hiện ngay trên Kanban của CRM.</p>
+    <p class="hint">Task gắn vào tuần đang chọn và hiện ngay trên Kanban của CRM. Bạn là người tạo → bạn xác nhận kết thúc.</p>
     <input type="hidden" id="wtTaskId">
-    <div class="fld">
-      <label>Nội dung công việc</label>
-      <input type="text" id="wtTitle" placeholder="VD: Chốt trading term Mega Market 2026">
-    </div>
-    <div class="fld">
-      <label>Kênh</label>
+    <div class="field"><label>Nội dung công việc</label><input type="text" id="wtTitle" placeholder="VD: Chốt trading term Mega Market 2026"></div>
+    <div class="field"><label>Kênh</label>
       <select id="wtChannel">
         <option value="ALL">ALL</option><option value="MT">MT</option>
         <option value="GT">GT</option><option value="B2B">B2B</option><option value="HoReCa">HoReCa</option>
       </select>
     </div>
-    <div class="fld">
-      <label>Người phụ trách (chọn nhiều)</label>
-      <div class="pic-chips" id="wtPicChips"></div>
-    </div>
-    <div class="fld">
-      <label>Deadline</label>
-      <input type="date" id="wtDeadline">
-    </div>
-    <div class="fld">
-      <label>Ghi chú</label>
-      <textarea id="wtNotes" rows="2" placeholder="Ghi chú thêm (tuỳ chọn)..."></textarea>
-    </div>
+    <div class="field"><label>Người phụ trách (chọn nhiều)</label><div class="pic-chips" id="wtPicChips"></div></div>
+    <div class="field"><label>Deadline</label><input type="date" id="wtDeadline"></div>
+    <div class="field"><label>Ghi chú</label><textarea id="wtNotes" rows="2" placeholder="Ghi chú thêm (tuỳ chọn)..."></textarea></div>
     <div class="modal-actions">
       <button class="btn-plain" id="wtCancel">Huỷ</button>
       <button class="btn btn-gold" id="wtSubmit">💾 Lưu</button>
     </div>
-    <div class="result-box" id="wtModalResult" style="display:none;"></div>
   </div>
 </div>
 
+<!-- Modal: Add/Edit BOD Task -->
 <div class="overlay" id="bodTaskOverlay">
   <div class="modal">
     <h3 id="bodTaskModalTitle">Thêm việc cần làm</h3>
     <input type="hidden" id="bodTaskId">
-    <div class="field">
-      <label>Nội dung công việc</label>
-      <input type="text" id="bodTaskTitle" placeholder="VD: Gửi báo cáo GM tháng 7 cho BOD">
-    </div>
+    <div class="field"><label>Nội dung công việc</label><input type="text" id="bodTaskTitle" placeholder="VD: Gửi báo cáo GM tháng 7 cho BOD"></div>
     <div class="field">
       <label>Người theo dõi (PIC)</label>
       <div style="display:flex; gap:8px; align-items:center;">
@@ -505,58 +392,45 @@
         <button type="button" class="btn btn-outline btn-sm" id="bodPicMeBtn" style="white-space:nowrap; color:var(--navy); border-color:var(--line);">Chính tôi</button>
       </div>
     </div>
-    <div class="field">
-      <label>Deadline</label>
-      <input type="date" id="bodTaskDeadline">
-    </div>
-    <div class="field">
-      <label>Ghi chú</label>
-      <textarea id="bodTaskNotes" rows="2" placeholder="Ghi chú thêm (tuỳ chọn)..."></textarea>
-    </div>
+    <div class="field"><label>Deadline</label><input type="date" id="bodTaskDeadline"></div>
+    <div class="field"><label>Ghi chú</label><textarea id="bodTaskNotes" rows="2" placeholder="Ghi chú thêm (tuỳ chọn)..."></textarea></div>
     <div class="modal-actions">
       <button class="btn-plain" id="bodTaskCancelModal">Huỷ</button>
       <button class="btn btn-gold" id="bodTaskSubmit">💾 Lưu</button>
     </div>
-    <div class="result-box" id="bodTaskModalResult" style="display:none;"></div>
   </div>
 </div>
 
 <script>
 // ============================================================
-// ✅ v3 Changes — GỘP REQUEST + CHỐNG LỖI "<!DOCTYPE" TẠM THỜI
-//   [NEW-1] loadAll() nay gọi 1 action 'dashboardAll' (backend v15)
-//           thay vì 2 lượt apiGet('weeklyStats')+apiGet('bodStats')
-//           cùng lúc (Promise.all) — đúng nguyên nhân 2 dòng
-//           "Completed" trùng giây trong log Executions bạn gửi.
-//   [NEW-2] apiGet/apiWrite nay đọc response bằng text() rồi tự parse,
-//           và TỰ THỬ LẠI 1 lần sau 1.2s nếu Google trả về HTML thay
-//           vì JSON (hay gặp khi script tạm thời chậm/quá tải) —
-//           trước đây lỗi này hiện thẳng ra statusLine ngay lần đầu.
-//   Giữ 100% các hàm/luồng khác của v2 không đổi.
-// ============================================================
-// CONFIG — dán URL Web App (GAS) đã deploy vào đây
+// DGM Weekly Dashboard — v4
+//  [USER]  Dùng ĐÚNG người đang đăng nhập CRM (trước đây cố định "Quý"/u1
+//          → mọi task tạo ở đây bị ghi người tạo là Manager).
+//  [FLOW]  Tick kết thúc: người tạo / Manager → Hoàn thành ngay; người
+//          khác → "Chờ xác nhận" + báo người tạo. Task cũ không có người
+//          tạo → Manager xác nhận. Có nút ✔ Xác nhận / ↩ Trả lại.
+//  [PERF]  Thêm task tuần & việc BOD: hiện NGAY, lưu ngầm; lỗi thì hiện
+//          nút "Thử lại" (cùng id → không bao giờ tạo trùng).
+//  [NAV]   Nhớ tab Team/BOD sau khi refresh.
+//  [NOTIF] Gửi thông báo cho PIC/người tạo kèm cùng lượt ghi.
 // ============================================================
 const CONFIG = {
   WEBAPP_URL: 'https://script.google.com/macros/s/AKfycbxVBfHwL58O2hT7iAIpt-ZSk4d0eczLinvZmgwnubwNPigOeMXg79D6an8UWL2SXBih/exec',
-  MY_NAME: 'Quý',      // Tên/viết tắt mặc định cho PIC việc BOD + người tạo họp
-  MY_USER_ID: 'u1',    // ✅ v12: id trong CRM_Users dùng khi tạo task từ dashboard
 };
 
 let STATE = {
   weekly: [], offenders: [], meetings: [], users: [], selectedWeek: null,
   bodTasks: [], bodMeetings: [], bodTotals: { total: 0, open: 0, done: 0, offenders: [] },
-  // ✅ v12
   leadTasks: [], currentWeek: null, wtFilter: 'all', wtPic: 'all',
 };
 const WEEK_UNSET = 'Chưa gắn tuần';
-window._wtPanel = window._wtPanel || {};   // taskId -> 'cmt' | 'sub' | 'dl' | null
-// ✅ v2: state UI cho sửa inline subtask/comment (team + BOD) và panel subtask BOD
-window._wtSubEdit = window._wtSubEdit || new Set();   // 'taskId:subId' đang mở form sửa
-window._wtCmtEdit = window._wtCmtEdit || new Set();   // 'taskId:cmtId' đang mở form sửa
-window._bodSubOpen = window._bodSubOpen || new Set(); // bodTaskId đang mở panel subtask
+window._wtPanel = window._wtPanel || {};
+window._wtSubEdit = window._wtSubEdit || new Set();
+window._wtCmtEdit = window._wtCmtEdit || new Set();
+window._bodSubOpen = window._bodSubOpen || new Set();
 window._bodSubEdit = window._bodSubEdit || new Set();
 window._bodCmtEdit = window._bodCmtEdit || new Set();
-let _lastSyncAt = 0; // dùng để tự đồng bộ nhẹ khi quay lại tab sau một lúc
+let _lastSyncAt = 0;
 
 function esc(s) {
   return String(s === null || s === undefined ? '' : s)
@@ -570,10 +444,87 @@ function userName(id) {
   const u = (STATE.users || []).find(x => String(x.id) === String(id));
   return u ? u.name : String(id || '—');
 }
+function stripPrivate(o) {
+  const out = {};
+  Object.keys(o).forEach(k => { if (k.charAt(0) !== '_') out[k] = o[k]; });
+  return out;
+}
+
+// ============================================================
+// ✅ v4: NGƯỜI ĐANG ĐĂNG NHẬP — lấy từ CRM (iframe cùng origin),
+// dự phòng: phiên đã lưu trong localStorage (mở dashboard.html riêng).
+// ============================================================
+function me() {
+  try {
+    if (window.parent && window.parent !== window && window.parent.DGM && window.parent.DGM.user) {
+      const u = window.parent.DGM.user;
+      return { id: String(u.id), name: u.name || '', role: String(u.role || '').toLowerCase() };
+    }
+  } catch (e) {}
+  try {
+    const s = JSON.parse(localStorage.getItem('dgm_session') || 'null');
+    const uid = (s && s.uid) || localStorage.getItem('dgm_uid');
+    if (uid) {
+      const u = (STATE.users || []).find(x => String(x.id) === String(uid));
+      return { id: String(uid), name: u ? u.name : '', role: u ? String(u.role || '').toLowerCase() : '' };
+    }
+  } catch (e) {}
+  return null;
+}
+function myName() { const m = me(); return m && m.name ? m.name : 'Không rõ'; }
+function isMgrMe() { const m = me(); return !!(m && m.role === 'manager'); }
+function requireMe() {
+  const m = me();
+  if (!m) { toast('Vui lòng đăng nhập CRM trước khi thao tác', 'err'); return null; }
+  return m;
+}
+function renderMeChip() {
+  const el = document.getElementById('meChip');
+  const m = me();
+  if (el) el.textContent = m ? ' · 👤 ' + (m.name || m.id) : ' · ⚠ chưa đăng nhập';
+}
+
+// ---- Quyền xác nhận kết thúc (đồng bộ với CRM v14) ----
+function canConfirmD(t) {
+  const m = me(); if (!m) return false;
+  if (m.role === 'manager') return true;
+  if (!t.created_by) return false;           // task cũ → chỉ Manager
+  return String(t.created_by) === m.id;
+}
+function isCreatorD(t) { const m = me(); return !!(m && t.created_by && String(t.created_by) === m.id); }
+function confirmersD(t) {
+  if (!t.created_by) return (STATE.users || []).filter(u => String(u.role || '').toLowerCase() === 'manager').map(u => String(u.id));
+  return [String(t.created_by)];
+}
+function confirmerName(t) { return t.created_by ? userName(t.created_by) : 'Manager (task cũ)'; }
+
+// ---- Thông báo (gửi kèm lượt ghi) ----
+function mkNotif(to, title, msg, refId) {
+  const m = me();
+  if (!m || !to || String(to) === m.id) return null;
+  return {
+    id: 'n' + Date.now() + Math.random().toString(36).slice(2, 7), to_user: String(to), type: '',
+    title, msg: String(msg || '').slice(0, 300), ref_type: 'task', ref_id: String(refId || ''),
+    created_by: m.id, created_at: new Date().toISOString(),
+  };
+}
+function notifList(ids, title, msg, refId) {
+  const seen = new Set();
+  return ids.map(id => {
+    if (seen.has(String(id))) return null; seen.add(String(id));
+    return mkNotif(id, title, msg, refId);
+  }).filter(Boolean);
+}
+function audienceD(t) {
+  const s = new Set((t.pic_ids || []).map(String));
+  if (t.created_by) s.add(String(t.created_by));
+  const m = me(); if (m) s.delete(m.id);
+  return [...s];
+}
 
 function _checkConfig() {
   if (!CONFIG.WEBAPP_URL || CONFIG.WEBAPP_URL.includes('PASTE_YOUR')) {
-    throw new Error('Chưa cấu hình WEBAPP_URL — dán URL Web App GAS (Deploy → Manage deployments) vào CONFIG ở đầu file dashboard.html.');
+    throw new Error('Chưa cấu hình WEBAPP_URL.');
   }
 }
 async function apiGet(action, extra = {}) {
@@ -583,15 +534,17 @@ async function apiGet(action, extra = {}) {
   Object.entries(extra).forEach(([k, v]) => url.searchParams.set(k, v));
   return _fetchJsonWithRetry(url.toString());
 }
-
-// ✅ v3: Apps Script Web App thỉnh thoảng trả về HTML tạm thời (quá tải,
-// hiếm gặp — log Executions vẫn ghi "Completed" nên KHÔNG phải bug logic)
-// thay vì JSON, khiến res.json() báo lỗi khó hiểu "Unexpected token '<'".
-// Đọc bằng text() trước, tự thử lại 1 lần sau 1.2s nếu không parse được,
-// và chỉ báo lỗi dễ hiểu nếu vẫn thất bại sau khi thử lại.
+// Đọc JSON an toàn + thử lại 1 lần + timeout 25s (không treo vô hạn)
 async function _fetchJsonWithRetry(url, attempt = 1) {
-  const res = await fetch(url, { redirect: 'follow' });
-  const text = await res.text();
+  const ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const to = ctl ? setTimeout(() => ctl.abort(), 25000) : null;
+  let text;
+  try {
+    const res = await fetch(url, Object.assign({ redirect: 'follow' }, ctl ? { signal: ctl.signal } : {}));
+    text = await res.text();
+  } catch (e) {
+    throw new Error(e && e.name === 'AbortError' ? 'Máy chủ phản hồi quá lâu (25s)' : 'Lỗi mạng');
+  } finally { if (to) clearTimeout(to); }
   try {
     return JSON.parse(text);
   } catch (e) {
@@ -599,15 +552,9 @@ async function _fetchJsonWithRetry(url, attempt = 1) {
       await new Promise(r => setTimeout(r, 1200));
       return _fetchJsonWithRetry(url, attempt + 1);
     }
-    throw new Error('Máy chủ phản hồi không hợp lệ sau ' + attempt + ' lần thử (có thể do quá tải tạm thời) — bấm "Làm mới" để thử lại.');
+    throw new Error('Máy chủ phản hồi không hợp lệ sau ' + attempt + ' lần thử — bấm "Làm mới" để thử lại.');
   }
 }
-
-// ✅ v2: transport an toàn theo kích thước payload (đồng bộ cách làm với
-// index.html) — payload nhỏ (đa số trường hợp, nhất là từ khi chuyển các
-// thao tác nhỏ sang action 'patch') đi qua GET đọc được kết quả thật;
-// chỉ payload bất thường lớn (task rất nhiều subtask/comment) mới rơi
-// vào POST no-cors (không đọc được response, coi là "đã gửi").
 async function apiWrite(body) {
   _checkConfig();
   const enc = encodeURIComponent(JSON.stringify(body));
@@ -618,21 +565,16 @@ async function apiWrite(body) {
     return _fetchJsonWithRetry(url.toString());
   }
   await fetch(CONFIG.WEBAPP_URL, {
-    method: 'POST', mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify(body),
+    method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body),
   });
   return { ok: true, _blind: true };
 }
-
-// ✅ v2: ghi CHỈ những field thay đổi (action 'patch' — backend v13).
-// Dùng cho MỌI thao tác nhỏ: tick done, thêm/sửa/xoá subtask & comment,
-// đổi deadline... payload nhỏ gọn, không phải gửi lại nguyên object.
-async function apiPatch(sheetKey, id, fields) {
-  return apiWrite({ action: 'patch', sheet: sheetKey, id, fields });
+async function apiPatch(sheetKey, id, fields, notify) {
+  const body = { action: 'patch', sheet: sheetKey, id, fields };
+  if (notify && notify.length) body.notify = notify;
+  return apiWrite(body);
 }
 
-// ---------- v2: Toast (thay cho alert() rời rạc) ----------
 function toast(msg, type) {
   const box = document.getElementById('toastBox');
   if (!box) return;
@@ -640,73 +582,52 @@ function toast(msg, type) {
   el.className = 'toast-item' + (type === 'err' ? ' err' : '');
   el.textContent = msg;
   box.appendChild(el);
-  setTimeout(() => {
-    el.classList.add('out');
-    setTimeout(() => el.remove(), 260);
-  }, 3000);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 260); }, 3200);
 }
-
-// ---------- v2: chặn double-click / double-submit trên 1 nút hoặc input ----------
 async function withBusy(el, fn) {
-  if (el && el.disabled) return; // đang xử lý dở — bỏ qua click chồng
+  if (el && el.disabled) return;
   if (el) { el.disabled = true; el.classList.add('busy'); }
-  try {
-    return await fn();
-  } catch (e) {
-    toast('⚠ ' + (e && e.message ? e.message : 'Có lỗi xảy ra, vui lòng thử lại'), 'err');
-  } finally {
-    if (el) { el.disabled = false; el.classList.remove('busy'); }
-  }
+  try { return await fn(); }
+  catch (e) { toast('⚠ ' + (e && e.message ? e.message : 'Có lỗi xảy ra, vui lòng thử lại'), 'err'); }
+  finally { if (el) { el.disabled = false; el.classList.remove('busy'); } }
 }
 
 function pct(done, total) { return total > 0 ? Math.round((done / total) * 100) : 0; }
 function ringColor(p) { return p >= 80 ? '#0E7544' : p >= 50 ? '#C9B037' : '#C8102E'; }
 
 // ---------- Load ----------
-// ✅ v12: weeklyStats đã trả kèm users + lead_tasks + task đầy đủ theo tuần
-// nên không cần gọi thêm action=all cho phần team nữa.
-// ✅ v3: gộp weeklyStats + bodStats thành 1 lượt gọi 'dashboardAll' duy
-// nhất (backend v15) thay vì 2 lượt cùng lúc như trước.
 async function loadAll() {
   const statusEl = document.getElementById('statusLine');
-  if (CONFIG.WEBAPP_URL.includes('PASTE_YOUR')) {
-    statusEl.textContent = '⚠ Chưa cấu hình WEBAPP_URL trong file — dán URL Web App GAS vào CONFIG ở đầu <script>.';
-    statusEl.classList.add('err');
-    return;
-  }
   statusEl.textContent = 'Đang tải dữ liệu…';
   statusEl.classList.remove('err');
   try {
     const stats = await apiGet('dashboardAll');
     if (!stats.ok) throw new Error(stats.error || 'dashboardAll lỗi');
+    // Giữ lại các task/việc BOD đang lưu dở (chưa có trên server)
+    const pendingTeam = _collectPendingTeam();
+    const pendingBOD = (STATE.bodTasks || []).filter(t => t._pending || t._failed);
+
     STATE.weekly = stats.weekly || [];
     STATE.offenders = stats.offenders || [];
     STATE.meetings = (stats.meetings || []).sort((a, b) => (a.week_no < b.week_no ? 1 : -1));
     STATE.users = stats.users || [];
     STATE.leadTasks = stats.lead_tasks || [];
     STATE.currentWeek = stats.current_week || null;
-    STATE.selectedWeek = pickDefaultWeek();
+    const keep = STATE.selectedWeek;
+    STATE.selectedWeek = STATE.weekly.some(w => w.week_no === keep) ? keep : pickDefaultWeek();
 
     const bod = stats.bod || {};
     STATE.bodTasks = bod.tasks || [];
     STATE.bodMeetings = bod.meetings || [];
-    STATE.bodTotals = {
-      total: bod.total_count || 0, open: bod.open_count || 0,
-      done: bod.done_count || 0, offenders: bod.offenders || [],
-    };
+    STATE.bodTotals = { total: bod.total_count || 0, open: bod.open_count || 0, done: bod.done_count || 0, offenders: bod.offenders || [] };
 
-    renderLedger();
-    renderKPIs();
-    renderPicTable();
-    renderOffenders();
-    renderWeekTaskPicFilter();
-    renderWeekTasks();
-    renderLeadTasks();
-    renderMeetingLog();
+    pendingTeam.forEach(p => { if (!_findTaskAnyWeek(p.t.id)) _wtInjectNewTask(p.t, p.wk, true); });
+    pendingBOD.forEach(p => { if (!STATE.bodTasks.some(x => String(x.id) === String(p.id))) STATE.bodTasks.push(p); });
+
+    renderTeamAll();
     renderAttendeeChips();
-    renderBODKPIs();
-    renderBODTasks();
-    renderBODMeetingLog();
+    renderBODKPIs(); renderBODTasks(); renderBODMeetingLog();
+    renderMeChip();
 
     statusEl.textContent = 'Cập nhật lúc ' + new Date(stats.generated_at || Date.now()).toLocaleString('vi-VN');
     _lastSyncAt = Date.now();
@@ -715,10 +636,23 @@ async function loadAll() {
     statusEl.classList.add('err');
   }
 }
+function renderTeamAll() {
+  renderLedger(); renderKPIs(); renderPicTable(); renderOffenders();
+  renderWeekTaskPicFilter(); renderWeekTasks(); renderLeadTasks(); renderMeetingLog();
+}
+function _collectPendingTeam() {
+  const out = [];
+  (STATE.weekly || []).forEach(w => (w.tasks || []).forEach(t => { if (t._pending || t._failed) out.push({ t, wk: w.week_no }); }));
+  return out;
+}
+function _findTaskAnyWeek(id) {
+  for (const w of STATE.weekly || []) {
+    const t = (w.tasks || []).find(x => String(x.id) === String(id));
+    if (t) return t;
+  }
+  return null;
+}
 
-// ✅ v12 [FIX-2] Tuần mặc định = tuần ISO hiện tại nếu có dữ liệu;
-// nếu không thì tuần THẬT mới nhất — KHÔNG bao giờ mặc định vào rổ
-// "Chưa gắn tuần" (lỗi cũ: rổ này sort xuống cuối nên luôn được chọn).
 function pickDefaultWeek() {
   if (!STATE.weekly.length) return null;
   const real = STATE.weekly.filter(w => w.week_no !== WEEK_UNSET);
@@ -727,12 +661,6 @@ function pickDefaultWeek() {
   return STATE.weekly[STATE.weekly.length - 1].week_no;
 }
 
-// Tải lại toàn bộ phần team (không đụng BOD) — nay chỉ còn dùng khi:
-// bắt đầu họp tuần mới (carry-over đụng nhiều task cùng lúc), lỗi cần
-// đồng bộ lại cho chắc, bấm "Làm mới", hoặc tự đồng bộ nhẹ khi quay lại
-// tab. Các thao tác nhỏ hàng ngày (tick done/subtask/comment/deadline)
-// KHÔNG còn gọi hàm này nữa — đã cập nhật local + ghi patch nền, không
-// cần chờ tải lại toàn bộ mới thấy thay đổi.
 async function refreshTeamOnly() {
   const stats = await apiGet('weeklyStats');
   if (!stats.ok) return;
@@ -742,27 +670,17 @@ async function refreshTeamOnly() {
   STATE.users = stats.users || [];
   STATE.leadTasks = stats.lead_tasks || [];
   STATE.currentWeek = stats.current_week || null;
+  STATE.meetings = (stats.meetings || []).sort((a, b) => (a.week_no < b.week_no ? 1 : -1));
   STATE.selectedWeek = STATE.weekly.some(w => w.week_no === keep) ? keep : pickDefaultWeek();
-  renderLedger(); renderKPIs(); renderPicTable(); renderOffenders();
-  renderWeekTaskPicFilter(); renderWeekTasks(); renderLeadTasks();
+  renderTeamAll();
   _lastSyncAt = Date.now();
 }
-
-// ✅ v2: hàm này được GỌI Ở NHIỀU NƠI trong bản cũ nhưng CHƯA TỪNG được
-// định nghĩa (bug) — mọi thao tác BOD (tick done, huỷ, thêm comment,
-// sửa/thêm task) vì vậy luôn báo lỗi ngầm và KHÔNG BAO GIỜ tự cập nhật
-// lại giao diện, bắt buộc phải F5 mới thấy thay đổi. Nay bổ sung đầy đủ,
-// và cũng như refreshTeamOnly — chỉ còn cần thiết cho các mốc lớn (bắt
-// đầu họp BOD mới) hoặc khi có lỗi cần đồng bộ lại.
 async function refreshBODOnly() {
   const bodStats = await apiGet('bodStats');
   if (!bodStats.ok) return;
   STATE.bodTasks = bodStats.tasks || [];
   STATE.bodMeetings = bodStats.meetings || [];
-  STATE.bodTotals = {
-    total: bodStats.total_count || 0, open: bodStats.open_count || 0,
-    done: bodStats.done_count || 0, offenders: bodStats.offenders || [],
-  };
+  STATE.bodTotals = { total: bodStats.total_count || 0, open: bodStats.open_count || 0, done: bodStats.done_count || 0, offenders: bodStats.offenders || [] };
   renderBODKPIs(); renderBODTasks(); renderBODMeetingLog();
   _lastSyncAt = Date.now();
 }
@@ -777,9 +695,7 @@ function renderLedger() {
     const label = w.week_no === WEEK_UNSET ? '⚠ Chưa gắn tuần' : w.week_no;
     const isNow = w.week_no === STATE.currentWeek ? ' • nay' : '';
     return `<div class="ledger-chip ${active}" data-week="${esc(w.week_no)}" title="${esc(label)}">
-      <div class="ring" style="background:conic-gradient(${ringColor(p)} ${p * 3.6}deg, ${'#E4E0D3'} 0)">
-        <span>${p}%</span>
-      </div>
+      <div class="ring" style="background:conic-gradient(${ringColor(p)} ${p * 3.6}deg, #E4E0D3 0)"><span>${p}%</span></div>
       <div class="wk">${label}${isNow}</div>
       <div class="cnt">${w.total} task</div>
     </div>`;
@@ -787,13 +703,11 @@ function renderLedger() {
   wrap.querySelectorAll('.ledger-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       STATE.selectedWeek = chip.dataset.week;
-      renderLedger(); renderKPIs(); renderPicTable();
-      renderWeekTaskPicFilter(); renderWeekTasks();
+      renderLedger(); renderKPIs(); renderPicTable(); renderWeekTaskPicFilter(); renderWeekTasks();
     });
   });
 }
 
-// ---------- KPI ----------
 function currentWeekData() { return STATE.weekly.find(w => w.week_no === STATE.selectedWeek); }
 function prevWeekData() {
   const idx = STATE.weekly.findIndex(w => w.week_no === STATE.selectedWeek);
@@ -808,9 +722,6 @@ function renderKPIs() {
   document.getElementById('kpiOffenders').textContent = STATE.offenders.length;
 }
 
-// ---------- PIC comparison table ----------
-// ✅ v12 [FIX-1] byPic từ backend nay key theo ID người phụ trách và kèm
-// sẵn tên đã resolve — không còn hiện chuỗi thô kiểu "u1,u7".
 function renderPicTable() {
   const lbl = STATE.selectedWeek === WEEK_UNSET ? '⚠ Chưa gắn tuần' : (STATE.selectedWeek || '');
   document.getElementById('picWeekLabel').textContent = lbl;
@@ -819,7 +730,6 @@ function renderPicTable() {
   if (!cur) { wrap.innerHTML = '<div class="empty-note">Chưa có dữ liệu tuần này.</div>'; return; }
   const ids = Object.keys(cur.byPic || {});
   if (!ids.length) { wrap.innerHTML = '<div class="empty-note">Chưa có task được gán người phụ trách.</div>'; return; }
-
   const rows = ids.map(id => {
     const c = cur.byPic[id];
     const p = pct(c.done, c.total);
@@ -832,44 +742,26 @@ function renderPicTable() {
       const arrow = diff > 0 ? '▲' : diff < 0 ? '▼' : '＝';
       deltaHtml = `<span class="delta ${cls}">${arrow} ${Math.abs(diff)}%</span>`;
     }
-    const warn = c.known === false && c.id !== '__none__'
-      ? ' <span class="badge co2" title="ID này không khớp CRM_Users">id lạ</span>' : '';
-    return `<tr>
-      <td>${esc(c.name)}${warn}</td>
-      <td>${c.done}/${c.total}</td>
+    const warn = c.known === false && c.id !== '__none__' ? ' <span class="badge co2" title="ID này không khớp CRM_Users">id lạ</span>' : '';
+    return `<tr><td>${esc(c.name)}${warn}</td><td>${c.done}/${c.total}</td>
       <td style="width:140px;"><div class="bar-track"><div class="bar-fill" style="width:${p}%"></div></div></td>
-      <td class="mono">${p}%</td>
-      <td>${deltaHtml}</td>
-    </tr>`;
+      <td class="mono">${p}%</td><td>${deltaHtml}</td></tr>`;
   }).join('');
-
-  wrap.innerHTML = `<table>
-    <thead><tr><th>Người phụ trách</th><th>Done/Tổng</th><th>Tỉ lệ</th><th></th><th>So tuần trước</th></tr></thead>
-    <tbody>${rows}</tbody>
-  </table>`;
+  wrap.innerHTML = `<table><thead><tr><th>Người phụ trách</th><th>Done/Tổng</th><th>Tỉ lệ</th><th></th><th>So tuần trước</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 
-// ---------- Offenders ----------
 function renderOffenders() {
   const wrap = document.getElementById('offendersWrap');
   if (!STATE.offenders.length) { wrap.innerHTML = '<div class="empty-note">Không có task nào bị trễ ≥ 2 tuần 👍</div>'; return; }
-  wrap.innerHTML = `<table>
-    <thead><tr><th>Task</th><th>PIC</th><th>Carry-over</th></tr></thead>
+  wrap.innerHTML = `<table><thead><tr><th>Task</th><th>PIC</th><th>Carry-over</th></tr></thead>
     <tbody>${STATE.offenders.map(o => {
-      const pics = (Array.isArray(o.pic_names) && o.pic_names.length)
-        ? o.pic_names.map(esc).join(', ')
+      const pics = (Array.isArray(o.pic_names) && o.pic_names.length) ? o.pic_names.map(esc).join(', ')
         : (Array.isArray(o.pic_ids) ? o.pic_ids.join(', ') : (o.pic_ids || '—'));
       const cls = o.carry_over_count >= 3 ? 'co3' : 'co2';
-      return `<tr>
-        <td>${o.title || '(không tên)'}</td>
-        <td>${pics}</td>
-        <td><span class="badge ${cls}">×${o.carry_over_count}</span></td>
-      </tr>`;
-    }).join('')}</tbody>
-  </table>`;
+      return `<tr><td>${esc(o.title || '(không tên)')}</td><td>${pics}</td><td><span class="badge ${cls}">×${o.carry_over_count}</span></td></tr>`;
+    }).join('')}</tbody></table>`;
 }
 
-// ---------- Meeting log ----------
 function renderMeetingLog() {
   const wrap = document.getElementById('meetingLog');
   if (!STATE.meetings.length) { wrap.innerHTML = '<div class="empty-note">Chưa có biên bản họp nào. Bấm "Bắt đầu họp tuần này" để tạo.</div>'; return; }
@@ -877,73 +769,53 @@ function renderMeetingLog() {
     const attendees = Array.isArray(m.attendees) ? m.attendees.join(', ') : (m.attendees || '—');
     const dateStr = m.meeting_date ? new Date(m.meeting_date).toLocaleDateString('vi-VN') : '';
     return `<div class="meeting-item">
-      <div class="meeting-head" data-idx="${i}">
-        <span class="wk">${esc(m.week_no || '—')}</span>
-        <span class="date">${dateStr} · ${attendees}</span>
-      </div>
+      <div class="meeting-head" data-idx="${i}"><span class="wk">${esc(m.week_no || '—')}</span><span class="date">${dateStr} · ${esc(attendees)}</span></div>
       <div class="meeting-body" id="mbody-${i}">
-        <div class="row"><div class="k">Quyết định chính</div>${m.key_decisions || '—'}</div>
-        <div class="row"><div class="k">Tạo bởi</div>${m.created_by || '—'}</div>
-      </div>
-    </div>`;
+        <div class="row"><div class="k">Quyết định chính</div>${esc(m.key_decisions || '—')}</div>
+        <div class="row"><div class="k">Tạo bởi</div>${esc(m.created_by || '—')}</div>
+      </div></div>`;
   }).join('');
-  wrap.querySelectorAll('.meeting-head').forEach(h => {
-    h.addEventListener('click', () => {
-      document.getElementById('mbody-' + h.dataset.idx).classList.toggle('open');
-    });
-  });
+  wrap.querySelectorAll('.meeting-head').forEach(h => h.addEventListener('click', () => document.getElementById('mbody-' + h.dataset.idx).classList.toggle('open')));
 }
 
-// ---------- Attendee chips (từ CRM_Users) ----------
 function renderAttendeeChips() {
   const wrap = document.getElementById('attendeeChips');
   if (!wrap) return;
   const activeUsers = (STATE.users || []).filter(u => u.status === 'Active' || !u.status);
-  if (!activeUsers.length) {
-    wrap.innerHTML = '<div class="empty-note">Chưa tải được danh sách team — dùng ô "Khác" bên dưới.</div>';
-    return;
-  }
-  wrap.innerHTML = activeUsers.map(u => `<div class="pic-chip" data-name="${(u.name || '').replace(/"/g, '&quot;')}">
-    <span class="av">${u.initials || (u.name || '?')[0]}</span>${u.name || '(?)'}
-  </div>`).join('');
-  wrap.querySelectorAll('.pic-chip').forEach(chip => {
-    chip.addEventListener('click', () => chip.classList.toggle('sel'));
-  });
+  if (!activeUsers.length) { wrap.innerHTML = '<div class="empty-note">Chưa tải được danh sách team — dùng ô "Khác" bên dưới.</div>'; return; }
+  wrap.innerHTML = activeUsers.map(u => `<div class="pic-chip" data-name="${esc(u.name || '')}"><span class="av">${esc(u.initials || (u.name || '?')[0])}</span>${esc(u.name || '(?)')}</div>`).join('');
+  wrap.querySelectorAll('.pic-chip').forEach(chip => chip.addEventListener('click', () => chip.classList.toggle('sel')));
 }
 
 // ============================================================
-// ✅ v12 — TASK TUẦN NÀY: thao tác trực tiếp trong biên bản họp
-// Tick Done · thêm subtask · ghi chú cập nhật · đổi deadline · thêm task mới
-// Ghi thẳng vào CRM_Tasks qua action 'upsert' (sheet: 'Tasks')
+// TASK TUẦN NÀY
 // ============================================================
 const WT_STATUS_LABEL = { todo: 'To Do', inprogress: 'Đang làm', confirm: 'Chờ xác nhận', done: 'Hoàn thành' };
 
-function wtTasksOfWeek() {
-  const w = currentWeekData();
-  return w && Array.isArray(w.tasks) ? w.tasks : [];
-}
-function wtIsOverdue(t) {
-  return !t._closed && t.deadline && String(t.deadline) < todayStr();
-}
+function wtTasksOfWeek() { const w = currentWeekData(); return w && Array.isArray(w.tasks) ? w.tasks : []; }
+function wtStatus(t) { return String(t.status || 'todo').toLowerCase(); }
+function wtIsConfirm(t) { return wtStatus(t) === 'confirm'; }
+function wtIsOverdue(t) { return !t._closed && t.deadline && String(t.deadline).slice(0, 10) < todayStr(); }
 function wtDlClass(t) {
   if (t._closed || !t.deadline) return '';
-  const d = String(t.deadline);
+  const d = String(t.deadline).slice(0, 10);
   if (d < todayStr()) return 'ov';
   const soon = new Date(); soon.setDate(soon.getDate() + 3);
   const soonStr = soon.getFullYear() + '-' + String(soon.getMonth() + 1).padStart(2, '0') + '-' + String(soon.getDate()).padStart(2, '0');
   return d <= soonStr ? 'soon' : '';
 }
 function wtRowClass(t) {
-  if (t._cancelled) return 'fail';
-  if (t._done) return 'done';
-  if (wtIsOverdue(t)) return 'ov';
-  if (String(t.status || '').toLowerCase() === 'confirm') return 'confirm';
-  return '';
+  const p = (t._pending || t._failed) ? ' pend' : '';
+  if (t._cancelled) return 'fail' + p;
+  if (t._done) return 'done' + p;
+  if (wtIsConfirm(t)) return 'confirm' + p;
+  if (wtIsOverdue(t)) return 'ov' + p;
+  return p.trim();
 }
 function wtPill(t) {
-  if (t._cancelled) return '<span class="wt-pill fail">❌ Không thành công</span>';
+  if (t._cancelled) return '<span class="wt-pill fail">' + (String(t.outcome) === 'cancel' ? '🚫 Hủy' : '❌ Không thành công') + '</span>';
   if (t._done) return '<span class="wt-pill done">✅ Hoàn thành</span>';
-  const st = String(t.status || 'todo').toLowerCase();
+  const st = wtStatus(t);
   return `<span class="wt-pill ${st}">${WT_STATUS_LABEL[st] || esc(t.status || 'To Do')}</span>`;
 }
 
@@ -953,8 +825,7 @@ function renderWeekTaskPicFilter() {
   const keep = STATE.wtPic;
   const w = currentWeekData();
   const ids = w ? Object.keys(w.byPic || {}) : [];
-  sel.innerHTML = '<option value="all">Mọi người phụ trách</option>' +
-    ids.map(id => `<option value="${esc(id)}">${esc(w.byPic[id].name)}</option>`).join('');
+  sel.innerHTML = '<option value="all">Mọi người phụ trách</option>' + ids.map(id => `<option value="${esc(id)}">${esc(w.byPic[id].name)}</option>`).join('');
   sel.value = ids.indexOf(keep) >= 0 ? keep : 'all';
   STATE.wtPic = sel.value;
 }
@@ -964,19 +835,15 @@ function renderWeekTasks() {
   const lblEl = document.getElementById('wtWeekLabel');
   if (!wrap) return;
   if (lblEl) lblEl.textContent = STATE.selectedWeek === WEEK_UNSET ? '⚠ Chưa gắn tuần' : (STATE.selectedWeek || '');
-
   let list = wtTasksOfWeek().slice();
   const totalAll = list.length;
-
   if (STATE.wtPic !== 'all') {
-    list = list.filter(t => (t.pic_ids || []).map(String).indexOf(String(STATE.wtPic)) >= 0
-      || (STATE.wtPic === '__none__' && !(t.pic_ids || []).length));
+    list = list.filter(t => (t.pic_ids || []).map(String).indexOf(String(STATE.wtPic)) >= 0 || (STATE.wtPic === '__none__' && !(t.pic_ids || []).length));
   }
   if (STATE.wtFilter === 'open') list = list.filter(t => !t._closed);
   else if (STATE.wtFilter === 'done') list = list.filter(t => t._done);
+  else if (STATE.wtFilter === 'confirm') list = list.filter(t => wtIsConfirm(t));
   else if (STATE.wtFilter === 'overdue') list = list.filter(t => wtIsOverdue(t));
-
-  // Sắp xếp: chưa đóng lên trước (theo deadline gần nhất), đã đóng xuống cuối
   list.sort((a, b) => {
     const ac = a._closed ? 1 : 0, bc = b._closed ? 1 : 0;
     if (ac !== bc) return ac - bc;
@@ -984,14 +851,9 @@ function renderWeekTasks() {
     if (ad !== bd) return ad < bd ? -1 : 1;
     return String(a.title || '') < String(b.title || '') ? -1 : 1;
   });
-
   const cnt = document.getElementById('wtCount');
   if (cnt) cnt.textContent = 'Hiện ' + list.length + '/' + totalAll + ' task';
-
-  if (!list.length) {
-    wrap.innerHTML = '<div class="empty-note">Không có task nào khớp bộ lọc.</div>';
-    return;
-  }
+  if (!list.length) { wrap.innerHTML = '<div class="empty-note">Không có task nào khớp bộ lọc.</div>'; return; }
   wrap.innerHTML = list.map(renderWeekTaskRow).join('');
   bindWeekTaskEvents(wrap);
 }
@@ -1005,14 +867,18 @@ function renderWeekTaskRow(t) {
   const picNames = (t._pic_names && t._pic_names.length) ? t._pic_names : ['Chưa gán PIC'];
   const co = parseInt(t.carry_over_count, 10) || 0;
   const dlc = wtDlClass(t);
-
+  const busy = t._pending || t._failed;
+  const canOk = wtIsConfirm(t) && canConfirmD(t);
   return `<div class="wt-row ${wtRowClass(t)}" data-id="${esc(id)}">
-  <input type="checkbox" class="wt-check" data-id="${esc(id)}" ${t._done ? 'checked' : ''} ${t._cancelled ? 'disabled' : ''} title="Đánh dấu hoàn thành">
+  <input type="checkbox" class="wt-check" data-id="${esc(id)}" ${t._done ? 'checked' : ''} ${(t._cancelled || busy) ? 'disabled' : ''} title="${canConfirmD(t) ? 'Kết thúc task' : 'Báo kết thúc — chờ ' + esc(confirmerName(t)) + ' xác nhận'}">
   <div class="wt-body">
     <div class="wt-title ${t._closed ? 'strike' : ''}">${esc(t.title || '(không tên)')}</div>
     <div class="wt-meta">
       ${wtPill(t)}
+      ${t._pending ? '<span>⏳ đang lưu…</span>' : ''}
+      ${t._failed ? `<button class="retry-btn wt-retry" data-id="${esc(id)}">⚠ Chưa lưu — Thử lại</button>` : ''}
       ${picNames.map(n => `<span class="pic">👤 ${esc(n)}</span>`).join('')}
+      ${!t._closed ? `<span class="cf" title="Người xác nhận kết thúc">✔ ${esc(confirmerName(t))}</span>` : ''}
       ${t._customer_name ? `<span>🏢 ${esc(t._customer_name)}</span>` : ''}
       ${t.channel ? `<span>${esc(t.channel)}</span>` : ''}
       ${t.deadline ? `<span class="dl ${dlc}">${dlc === 'ov' ? '⚠ ' : (dlc === 'soon' ? '⏰ ' : '')}📅 ${fmtVN(t.deadline)}</span>` : '<span>📅 chưa đặt hạn</span>'}
@@ -1025,9 +891,10 @@ function renderWeekTaskRow(t) {
     ${panel === 'dl' ? renderWTDlPanel(t) : ''}
   </div>
   <div class="wt-acts">
-    <button class="wt-p" data-id="${esc(id)}" data-p="sub" title="Subtask">➕</button>
+    ${canOk ? `<button class="wt-ok" data-id="${esc(id)}" title="Xác nhận kết thúc">✔ Xác nhận</button><button class="wt-back" data-id="${esc(id)}" title="Trả lại để làm tiếp">↩ Trả lại</button>` : ''}
+    ${busy ? '' : `<button class="wt-p" data-id="${esc(id)}" data-p="sub" title="Subtask">➕</button>
     <button class="wt-p" data-id="${esc(id)}" data-p="cmt" title="Ghi chú cập nhật">💬${cms.filter(c => !c.isSystem).length || ''}</button>
-    <button class="wt-p" data-id="${esc(id)}" data-p="dl" title="Đổi deadline">📅</button>
+    <button class="wt-p" data-id="${esc(id)}" data-p="dl" title="Đổi deadline">📅</button>`}
   </div>
 </div>`;
 }
@@ -1037,16 +904,13 @@ function renderWTSubPanel(t, subs) {
   ${subs.length ? subs.map(s => {
     const dn = (s.done === true || s.done === 'true');
     const key = t.id + ':' + s.id;
-    const names = (Array.isArray(s.pic_ids) ? s.pic_ids : (s.pic_ids ? String(s.pic_ids).split(',') : []))
-      .filter(Boolean).map(userName);
+    const names = (Array.isArray(s.pic_ids) ? s.pic_ids : (s.pic_ids ? String(s.pic_ids).split(',') : [])).filter(Boolean).map(userName);
     if (window._wtSubEdit.has(key)) {
       const curPic = Array.isArray(s.pic_ids) && s.pic_ids[0] ? s.pic_ids[0] : '';
       return `<div class="wt-sub-edit">
         <input type="text" class="fi-sm" id="se-t-${esc(t.id)}-${esc(s.id)}" value="${esc(s.text || '')}">
-        <select class="fi-sm" id="se-pic-${esc(t.id)}-${esc(s.id)}">
-          <option value="">— PIC —</option>
-          ${(STATE.users || []).map(u => `<option value="${esc(u.id)}" ${String(u.id) === String(curPic) ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}
-        </select>
+        <select class="fi-sm" id="se-pic-${esc(t.id)}-${esc(s.id)}"><option value="">— PIC —</option>
+          ${(STATE.users || []).map(u => `<option value="${esc(u.id)}" ${String(u.id) === String(curPic) ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select>
         <input type="date" class="fi-sm" id="se-dl-${esc(t.id)}-${esc(s.id)}" value="${esc(s.deadline || '')}">
         <button class="btn btn-gold btn-sm wt-subedit-save" data-id="${esc(t.id)}" data-sid="${esc(s.id)}">Lưu</button>
         <button class="btn-plain btn-sm wt-subedit-btn" data-id="${esc(t.id)}" data-sid="${esc(s.id)}">Huỷ</button>
@@ -1062,9 +926,7 @@ function renderWTSubPanel(t, subs) {
   }).join('') : '<div style="font-size:11.5px;color:#8A8577;">Chưa có subtask nào</div>'}
   <div class="wt-inline">
     <input type="text" class="wt-subinp" data-id="${esc(t.id)}" placeholder="Thêm subtask…">
-    <select class="wt-subpic" data-id="${esc(t.id)}">
-      ${(STATE.users || []).map(u => `<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('')}
-    </select>
+    <select class="wt-subpic" data-id="${esc(t.id)}">${(STATE.users || []).map(u => `<option value="${esc(u.id)}">${esc(u.name)}</option>`).join('')}</select>
     <input type="date" class="wt-subdl" data-id="${esc(t.id)}">
     <button class="btn btn-gold btn-sm wt-subadd" data-id="${esc(t.id)}">Thêm</button>
   </div>
@@ -1097,56 +959,36 @@ function renderWTCmtPanel(t, cms) {
 }
 
 function renderWTDlPanel(t) {
-  return `<div class="wt-panel">
-  <div class="wt-inline">
-    <input type="date" class="wt-dlinp" data-id="${esc(t.id)}" value="${esc(t.deadline || '')}">
+  return `<div class="wt-panel"><div class="wt-inline">
+    <input type="date" class="wt-dlinp" data-id="${esc(t.id)}" value="${esc(String(t.deadline || '').slice(0, 10))}">
     <button class="btn btn-gold btn-sm wt-dlsave" data-id="${esc(t.id)}">💾 Lưu deadline</button>
-  </div>
-</div>`;
+  </div></div>`;
 }
 
 function bindWeekTaskEvents(wrap) {
-  wrap.querySelectorAll('.wt-check').forEach(cb =>
-    cb.addEventListener('change', () => wtToggleDone(cb.dataset.id, cb.checked, cb)));
-  wrap.querySelectorAll('.wt-p').forEach(b => b.addEventListener('click', () => {
-    const id = b.dataset.id;
-    window._wtPanel[id] = (window._wtPanel[id] === b.dataset.p) ? null : b.dataset.p;
-    renderWeekTasks();
-  }));
-  wrap.querySelectorAll('.wt-subchk').forEach(cb =>
-    cb.addEventListener('change', () => wtToggleSub(cb.dataset.id, cb.dataset.sid, cb.checked, cb)));
-  wrap.querySelectorAll('.wt-subadd').forEach(b =>
-    b.addEventListener('click', () => wtAddSub(b.dataset.id, b)));
-  wrap.querySelectorAll('.wt-subinp').forEach(inp =>
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') wtAddSub(inp.dataset.id, inp); }));
-  wrap.querySelectorAll('.wt-subedit-btn').forEach(b =>
-    b.addEventListener('click', () => { const k = b.dataset.id + ':' + b.dataset.sid; window._wtSubEdit.has(k) ? window._wtSubEdit.delete(k) : window._wtSubEdit.add(k); renderWeekTasks(); }));
-  wrap.querySelectorAll('.wt-subedit-save').forEach(b =>
-    b.addEventListener('click', () => wtEditSub(b.dataset.id, b.dataset.sid, b)));
-  wrap.querySelectorAll('.wt-subdel').forEach(b =>
-    b.addEventListener('click', () => wtDelSub(b.dataset.id, b.dataset.sid, b)));
-  wrap.querySelectorAll('.wt-cmtsend').forEach(b =>
-    b.addEventListener('click', () => wtAddComment(b.dataset.id, b)));
-  wrap.querySelectorAll('.wt-cmtinp').forEach(inp =>
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') wtAddComment(inp.dataset.id, inp); }));
-  wrap.querySelectorAll('.wt-cmtedit-btn').forEach(b =>
-    b.addEventListener('click', () => { const k = b.dataset.id + ':' + b.dataset.cid; window._wtCmtEdit.has(k) ? window._wtCmtEdit.delete(k) : window._wtCmtEdit.add(k); renderWeekTasks(); }));
-  wrap.querySelectorAll('.wt-cmtedit-save').forEach(b =>
-    b.addEventListener('click', () => wtEditComment(b.dataset.id, b.dataset.cid, b)));
-  wrap.querySelectorAll('.wt-cmtdel').forEach(b =>
-    b.addEventListener('click', () => wtDelComment(b.dataset.id, b.dataset.cid, b)));
-  wrap.querySelectorAll('.wt-dlsave').forEach(b =>
-    b.addEventListener('click', () => wtSaveDeadline(b.dataset.id, b)));
+  const on = (sel, ev, fn) => wrap.querySelectorAll(sel).forEach(el => el.addEventListener(ev, () => fn(el)));
+  on('.wt-check', 'change', cb => wtToggleDone(cb.dataset.id, cb.checked, cb));
+  on('.wt-p', 'click', b => { const id = b.dataset.id; window._wtPanel[id] = (window._wtPanel[id] === b.dataset.p) ? null : b.dataset.p; renderWeekTasks(); });
+  on('.wt-ok', 'click', b => wtConfirm(b.dataset.id, b));
+  on('.wt-back', 'click', b => wtSendBack(b.dataset.id, b));
+  on('.wt-retry', 'click', b => { const t = _findTaskAnyWeek(b.dataset.id); if (t) wtSaveNew(t); });
+  on('.wt-subchk', 'change', cb => wtToggleSub(cb.dataset.id, cb.dataset.sid, cb.checked, cb));
+  on('.wt-subadd', 'click', b => wtAddSub(b.dataset.id, b));
+  wrap.querySelectorAll('.wt-subinp').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') wtAddSub(inp.dataset.id, inp); }));
+  on('.wt-subedit-btn', 'click', b => { const k = b.dataset.id + ':' + b.dataset.sid; window._wtSubEdit.has(k) ? window._wtSubEdit.delete(k) : window._wtSubEdit.add(k); renderWeekTasks(); });
+  on('.wt-subedit-save', 'click', b => wtEditSub(b.dataset.id, b.dataset.sid, b));
+  on('.wt-subdel', 'click', b => wtDelSub(b.dataset.id, b.dataset.sid, b));
+  on('.wt-cmtsend', 'click', b => wtAddComment(b.dataset.id, b));
+  wrap.querySelectorAll('.wt-cmtinp').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') wtAddComment(inp.dataset.id, inp); }));
+  on('.wt-cmtedit-btn', 'click', b => { const k = b.dataset.id + ':' + b.dataset.cid; window._wtCmtEdit.has(k) ? window._wtCmtEdit.delete(k) : window._wtCmtEdit.add(k); renderWeekTasks(); });
+  on('.wt-cmtedit-save', 'click', b => wtEditComment(b.dataset.id, b.dataset.cid, b));
+  on('.wt-cmtdel', 'click', b => wtDelComment(b.dataset.id, b.dataset.cid, b));
+  on('.wt-dlsave', 'click', b => wtSaveDeadline(b.dataset.id, b));
 }
 
-// ---- v2: ghi CHỈ field thay đổi (action 'patch') — không còn phải gửi
-// nguyên object mỗi lần, và KHÔNG tự tải lại toàn bộ weeklyStats sau mỗi
-// thao tác nhỏ (state cục bộ đã cập nhật + render ngay ở trên rồi).
-function wtFindTask(id) {
-  return wtTasksOfWeek().find(t => String(t.id) === String(id));
-}
-async function wtPatch(t, fields, okMsg) {
-  const res = await apiPatch('Tasks', t.id, fields);
+function wtFindTask(id) { return wtTasksOfWeek().find(t => String(t.id) === String(id)); }
+async function wtPatch(t, fields, okMsg, notify) {
+  const res = await apiPatch('Tasks', t.id, fields, notify);
   if (!res || !res.ok) {
     toast('⚠ Lưu thất bại: ' + ((res && res.error) || 'không rõ nguyên nhân') + ' — đang đồng bộ lại...', 'err');
     await refreshTeamOnly();
@@ -1158,55 +1000,99 @@ async function wtPatch(t, fields, okMsg) {
 }
 function wtSysComment(t, text) {
   if (!Array.isArray(t.comments)) t.comments = [];
-  t.comments.push({ id: Date.now(), text: text, author: 'System', time: new Date().toISOString(), isSystem: true });
+  t.comments.push({ id: Date.now(), text, author: 'System', time: new Date().toISOString(), isSystem: true });
+}
+function _setDoneLocal(t, outcome) {
+  t.status = 'done'; t.outcome = outcome;
+  t._done = outcome === 'success'; t._cancelled = outcome !== 'success'; t._closed = true;
 }
 
+// ✅ v4: tick kết thúc theo quyền người tạo
 async function wtToggleDone(id, checked, cbEl) {
   const t = wtFindTask(id); if (!t) return;
-  if (checked) { t.status = 'done'; t.outcome = 'success'; t.done_by = CONFIG.MY_USER_ID; }
-  else { t.status = 'inprogress'; t.outcome = ''; t.done_by = ''; }
-  t._done = !!checked; t._closed = !!checked; t._cancelled = false;
-  wtSysComment(t, (checked ? '✅ Đóng task trong buổi họp' : '↩ Mở lại task trong buổi họp') + ' — ' + CONFIG.MY_NAME);
+  const m = requireMe(); if (!m) { renderWeekTasks(); return; }
+  if (checked) {
+    if (canConfirmD(t)) {
+      const how = isCreatorD(t) ? 'người tạo' : 'Manager';
+      _setDoneLocal(t, 'success'); t.done_by = t.done_by || m.id; t.confirmed_by = m.id;
+      wtSysComment(t, '✔ ' + m.name + ' (' + how + ') kết thúc task trong buổi họp — ✅ Thành công');
+      renderWeekTasks();
+      await withBusy(cbEl, () => wtPatch(t, { status: t.status, outcome: t.outcome, done_by: t.done_by, confirmed_by: t.confirmed_by, comments: t.comments },
+        'Đã kết thúc task', notifList(audienceD(t), '🏁 Task kết thúc', '"' + t.title + '" — ✅ Thành công (bởi ' + m.name + ')', t.id)));
+    } else {
+      if (wtIsConfirm(t)) { toast('Task đang chờ ' + confirmerName(t) + ' xác nhận'); renderWeekTasks(); return; }
+      t.status = 'confirm'; t.outcome = 'success'; t.done_by = m.id;
+      t._done = false; t._closed = false; t._cancelled = false;
+      wtSysComment(t, '✅ ' + m.name + ' báo kết thúc trong buổi họp — chờ ' + confirmerName(t) + ' xác nhận');
+      renderWeekTasks();
+      toast('Đã gửi — chờ ' + confirmerName(t) + ' xác nhận');
+      await withBusy(cbEl, () => wtPatch(t, { status: t.status, outcome: t.outcome, done_by: t.done_by, comments: t.comments },
+        'Đã báo kết thúc', notifList(confirmersD(t), '⏳ Chờ bạn xác nhận', '"' + t.title + '" — ' + m.name + ' báo ✅ Thành công', t.id)));
+    }
+  } else {
+    if (!canConfirmD(t)) { toast('Chỉ ' + confirmerName(t) + ' hoặc Manager mở lại được task đã kết thúc', 'err'); renderWeekTasks(); return; }
+    t.status = 'inprogress'; t.outcome = ''; t.done_by = ''; t.confirmed_by = '';
+    t._done = false; t._closed = false; t._cancelled = false;
+    wtSysComment(t, '↩ ' + m.name + ' mở lại task trong buổi họp');
+    renderWeekTasks();
+    await withBusy(cbEl, () => wtPatch(t, { status: t.status, outcome: t.outcome, done_by: '', confirmed_by: '', comments: t.comments },
+      'Đã mở lại task', notifList(audienceD(t), '↩ Task mở lại', '"' + t.title + '" cần làm tiếp', t.id)));
+  }
+}
+async function wtConfirm(id, btn) {
+  const t = wtFindTask(id); if (!t) return;
+  const m = requireMe(); if (!m || !canConfirmD(t)) return;
+  const out = String(t.outcome) === 'fail' ? 'fail' : 'success';
+  _setDoneLocal(t, out); t.confirmed_by = m.id;
+  wtSysComment(t, '✔ ' + m.name + (isCreatorD(t) ? '' : ' (Manager)') + ' xác nhận kết thúc — ' + (out === 'success' ? '✅ Thành công' : '❌ Không thành công'));
   renderWeekTasks();
-  await withBusy(cbEl, () => wtPatch(t, { status: t.status, outcome: t.outcome, done_by: t.done_by, comments: t.comments },
-    checked ? 'Đã đóng task' : 'Đã mở lại task'));
+  await withBusy(btn, () => wtPatch(t, { status: 'done', outcome: out, confirmed_by: m.id, comments: t.comments }, 'Đã xác nhận kết thúc',
+    notifList(audienceD(t), '🏁 Task kết thúc', '"' + t.title + '" — xác nhận bởi ' + m.name, t.id)));
+}
+async function wtSendBack(id, btn) {
+  const t = wtFindTask(id); if (!t) return;
+  const m = requireMe(); if (!m || !canConfirmD(t)) return;
+  t.status = 'inprogress'; t.outcome = ''; t._done = false; t._closed = false; t._cancelled = false;
+  wtSysComment(t, '↩ ' + m.name + ' trả lại task để làm tiếp');
+  renderWeekTasks();
+  await withBusy(btn, () => wtPatch(t, { status: 'inprogress', outcome: '', comments: t.comments }, 'Đã trả lại task',
+    notifList(audienceD(t), '↩ Task bị trả lại', '"' + t.title + '" cần làm tiếp', t.id)));
 }
 
 async function wtToggleSub(id, sid, checked, cbEl) {
   const t = wtFindTask(id); if (!t) return;
+  const m = requireMe(); if (!m) { renderWeekTasks(); return; }
   if (!Array.isArray(t.subtasks)) t.subtasks = [];
   const s = t.subtasks.find(x => String(x.id) === String(sid)); if (!s) return;
   s.done = !!checked;
   renderWeekTasks();
-  await withBusy(cbEl, () => wtPatch(t, { subtasks: t.subtasks }, 'Đã cập nhật subtask'));
+  const nf = (checked && t.created_by) ? notifList([t.created_by], '☑ Subtask hoàn thành', '"' + s.text + '" trong "' + t.title + '" — ' + m.name, t.id) : [];
+  await withBusy(cbEl, () => wtPatch(t, { subtasks: t.subtasks }, 'Đã cập nhật subtask', nf));
 }
 
 async function wtAddSub(id, ctrlEl) {
   const t = wtFindTask(id); if (!t) return;
+  const m = requireMe(); if (!m) return;
   const inp = document.querySelector('.wt-subinp[data-id="' + id + '"]');
   const txt = inp && inp.value.trim();
   if (!txt) return;
   const pic = document.querySelector('.wt-subpic[data-id="' + id + '"]');
   const dl = document.querySelector('.wt-subdl[data-id="' + id + '"]');
-  if (dl && dl.value && t.deadline && dl.value > t.deadline) {
-    toast('Deadline subtask không được vượt deadline task chính (' + fmtVN(t.deadline) + ')', 'err');
-    return;
+  if (dl && dl.value && t.deadline && dl.value > String(t.deadline).slice(0, 10)) {
+    toast('Deadline subtask không được vượt deadline task chính (' + fmtVN(t.deadline) + ')', 'err'); return;
   }
   if (!Array.isArray(t.subtasks)) t.subtasks = [];
-  t.subtasks.push({
-    id: Date.now(), text: txt, done: false,
-    pic_ids: pic && pic.value ? [pic.value] : [],
-    deadline: dl ? dl.value : '',
-  });
-  wtSysComment(t, '➕ Thêm subtask trong buổi họp: "' + txt + '" — ' + CONFIG.MY_NAME);
+  const picId = pic && pic.value ? pic.value : '';
+  t.subtasks.push({ id: Date.now(), text: txt, done: false, pic_ids: picId ? [picId] : [], deadline: dl ? dl.value : '', comments: [] });
+  wtSysComment(t, '➕ Thêm subtask trong buổi họp: "' + txt + '" — ' + m.name);
   inp.value = ''; if (dl) dl.value = '';
   renderWeekTasks();
-  await withBusy(ctrlEl, () => wtPatch(t, { subtasks: t.subtasks, comments: t.comments }, 'Đã thêm subtask'));
+  const nf = picId ? notifList([picId], '📋 Subtask mới', 'Bạn được giao subtask "' + txt + '" trong "' + t.title + '"', t.id) : [];
+  await withBusy(ctrlEl, () => wtPatch(t, { subtasks: t.subtasks, comments: t.comments }, 'Đã thêm subtask', nf));
 }
-
-// ✅ mới: sửa nội dung / PIC / deadline của 1 subtask đã có
 async function wtEditSub(id, sid, btnEl) {
   const t = wtFindTask(id); if (!t) return;
+  if (!requireMe()) return;
   const s = (t.subtasks || []).find(x => String(x.id) === String(sid)); if (!s) return;
   const textEl = document.getElementById('se-t-' + id + '-' + sid);
   const dlEl = document.getElementById('se-dl-' + id + '-' + sid);
@@ -1214,19 +1100,19 @@ async function wtEditSub(id, sid, btnEl) {
   const newText = textEl ? textEl.value.trim() : s.text;
   if (!newText) { toast('Nội dung subtask không được để trống', 'err'); return; }
   const newDl = dlEl ? dlEl.value : (s.deadline || '');
-  if (newDl && t.deadline && newDl > t.deadline) {
-    toast('Deadline subtask không được vượt deadline task chính (' + fmtVN(t.deadline) + ')', 'err');
-    return;
-  }
+  if (newDl && t.deadline && newDl > String(t.deadline).slice(0, 10)) { toast('Deadline subtask không được vượt deadline task chính (' + fmtVN(t.deadline) + ')', 'err'); return; }
+  const oldPic = (Array.isArray(s.pic_ids) && s.pic_ids[0]) || '';
   s.text = newText; s.deadline = newDl;
   s.pic_ids = picEl && picEl.value ? [picEl.value] : [];
   window._wtSubEdit.delete(id + ':' + sid);
   renderWeekTasks();
-  await withBusy(btnEl, () => wtPatch(t, { subtasks: t.subtasks }, 'Đã sửa subtask'));
+  const np = s.pic_ids[0] || '';
+  const nf = (np && np !== oldPic) ? notifList([np], '📋 Subtask được giao', 'Bạn được giao subtask "' + newText + '" trong "' + t.title + '"', t.id) : [];
+  await withBusy(btnEl, () => wtPatch(t, { subtasks: t.subtasks }, 'Đã sửa subtask', nf));
 }
-// ✅ mới: xoá subtask
 async function wtDelSub(id, sid, btnEl) {
   const t = wtFindTask(id); if (!t) return;
+  if (!requireMe()) return;
   if (!confirm('Xoá subtask này?')) return;
   t.subtasks = (t.subtasks || []).filter(x => String(x.id) !== String(sid));
   window._wtSubEdit.delete(id + ':' + sid);
@@ -1236,18 +1122,20 @@ async function wtDelSub(id, sid, btnEl) {
 
 async function wtAddComment(id, ctrlEl) {
   const t = wtFindTask(id); if (!t) return;
+  const m = requireMe(); if (!m) return;
   const inp = document.querySelector('.wt-cmtinp[data-id="' + id + '"]');
   const txt = inp && inp.value.trim();
   if (!txt) return;
   if (!Array.isArray(t.comments)) t.comments = [];
-  t.comments.push({ id: Date.now(), text: txt, author: CONFIG.MY_NAME, time: new Date().toISOString(), isSystem: false });
+  t.comments.push({ id: Date.now(), text: txt, author: m.name, time: new Date().toISOString(), isSystem: false });
   inp.value = '';
   renderWeekTasks();
-  await withBusy(ctrlEl, () => wtPatch(t, { comments: t.comments }, 'Đã lưu ghi chú'));
+  await withBusy(ctrlEl, () => wtPatch(t, { comments: t.comments }, 'Đã lưu ghi chú',
+    notifList(audienceD(t), '💬 Comment mới', m.name + ' ("' + String(t.title || '').slice(0, 40) + '"): ' + txt.slice(0, 80), t.id)));
 }
-// ✅ mới: sửa 1 comment do người dùng gõ (comment hệ thống '📝/✅/➕/📅...' bị khoá, không cho sửa/xoá — đó là log thao tác)
 async function wtEditComment(id, cid, btnEl) {
   const t = wtFindTask(id); if (!t) return;
+  if (!requireMe()) return;
   const c = (t.comments || []).find(x => String(x.id) === String(cid));
   if (!c || c.isSystem) return;
   const inp = document.getElementById('ce-' + id + '-' + cid);
@@ -1258,9 +1146,9 @@ async function wtEditComment(id, cid, btnEl) {
   renderWeekTasks();
   await withBusy(btnEl, () => wtPatch(t, { comments: t.comments }, 'Đã sửa ghi chú'));
 }
-// ✅ mới: xoá comment
 async function wtDelComment(id, cid, btnEl) {
   const t = wtFindTask(id); if (!t) return;
+  if (!requireMe()) return;
   const c = (t.comments || []).find(x => String(x.id) === String(cid));
   if (!c || c.isSystem) return;
   if (!confirm('Xoá ghi chú này?')) return;
@@ -1268,41 +1156,38 @@ async function wtDelComment(id, cid, btnEl) {
   renderWeekTasks();
   await withBusy(btnEl, () => wtPatch(t, { comments: t.comments }, 'Đã xoá ghi chú'));
 }
-
 async function wtSaveDeadline(id, btnEl) {
   const t = wtFindTask(id); if (!t) return;
+  const m = requireMe(); if (!m) return;
   const inp = document.querySelector('.wt-dlinp[data-id="' + id + '"]');
-  const old = t.deadline || '(chưa có)';
+  const old = t.deadline ? fmtVN(t.deadline) : '(chưa có)';
   t.deadline = inp ? inp.value : '';
-  wtSysComment(t, '📅 Đổi deadline: ' + old + ' → ' + (t.deadline || '(bỏ hạn)') + ' — ' + CONFIG.MY_NAME);
+  wtSysComment(t, '📅 Đổi deadline: ' + old + ' → ' + (t.deadline ? fmtVN(t.deadline) : '(bỏ hạn)') + ' — ' + m.name);
   window._wtPanel[String(id)] = null;
   renderWeekTasks();
-  await withBusy(btnEl, () => wtPatch(t, { deadline: t.deadline, comments: t.comments }, 'Đã đổi deadline'));
+  await withBusy(btnEl, () => wtPatch(t, { deadline: t.deadline, comments: t.comments }, 'Đã đổi deadline',
+    notifList(audienceD(t), '📅 Đổi deadline', '"' + t.title + '": ' + old + ' → ' + (t.deadline ? fmtVN(t.deadline) : '(bỏ hạn)'), t.id)));
 }
 
-// ---- Thanh lọc ----
 document.querySelectorAll('.wt-chip').forEach(c => c.addEventListener('click', () => {
   document.querySelectorAll('.wt-chip').forEach(x => x.classList.remove('on'));
   c.classList.add('on');
   STATE.wtFilter = c.dataset.f;
   renderWeekTasks();
 }));
-document.getElementById('wtPicFilter').addEventListener('change', e => {
-  STATE.wtPic = e.target.value; renderWeekTasks();
-});
+document.getElementById('wtPicFilter').addEventListener('change', e => { STATE.wtPic = e.target.value; renderWeekTasks(); });
 
-// ✅ v2: chèn task vừa tạo thẳng vào state cục bộ — hiện ngay lập tức,
-// không cần đợi/không phụ thuộc vào việc tải lại toàn bộ weeklyStats.
-function _wtInjectNewTask(data, wk) {
+// Chèn task vào state cục bộ (hiện ngay, không chờ server)
+function _wtInjectNewTask(data, wk, silent) {
   let bucket = STATE.weekly.find(w => w.week_no === wk);
   if (!bucket) {
     bucket = { week_no: wk, total: 0, done: 0, open: 0, cancelled: 0, byPic: {}, tasks: [] };
     STATE.weekly.push(bucket);
     STATE.weekly.sort(_sortWeekKeysClient);
   }
-  const full = Object.assign({}, data, {
-    _pic_names: (data.pic_ids || []).map(userName),
-    _customer_name: '', _week: wk, _done: false, _cancelled: false, _closed: false,
+  const full = data._week ? data : Object.assign({}, data, {
+    _pic_names: (data.pic_ids || []).map(userName), _customer_name: '', _week: wk,
+    _done: false, _cancelled: false, _closed: false,
   });
   bucket.tasks.push(full);
   bucket.total++; bucket.open++;
@@ -1310,88 +1195,82 @@ function _wtInjectNewTask(data, wk) {
     if (!bucket.byPic[pid]) bucket.byPic[pid] = { id: pid, name: userName(pid), known: true, total: 0, done: 0 };
     bucket.byPic[pid].total++;
   });
-  STATE.selectedWeek = wk;
-  renderLedger(); renderKPIs(); renderPicTable(); renderWeekTaskPicFilter(); renderWeekTasks();
+  if (!silent) {
+    STATE.selectedWeek = wk;
+    renderLedger(); renderKPIs(); renderPicTable(); renderWeekTaskPicFilter(); renderWeekTasks();
+  }
+  return full;
 }
 function _sortWeekKeysClient(a, b) {
   if (a.week_no === WEEK_UNSET) return -1;
   if (b.week_no === WEEK_UNSET) return 1;
   return a.week_no < b.week_no ? -1 : (a.week_no > b.week_no ? 1 : 0);
 }
+// ✅ v4: lưu ngầm task mới — lỗi thì giữ dòng + nút "Thử lại" (cùng id → không trùng)
+async function wtSaveNew(full) {
+  full._pending = true; full._failed = false; renderWeekTasks();
+  try {
+    const body = { action: 'upsert', sheet: 'Tasks', data: stripPrivate(full) };
+    if (full._notify && full._notify.length) body.notify = full._notify;
+    const res = await apiWrite(body);
+    if (!res || !res.ok) throw new Error((res && res.error) || 'Lỗi không xác định');
+    full._pending = false; full._notify = [];
+    toast('Đã lưu task ✓');
+  } catch (e) {
+    full._pending = false; full._failed = true;
+    toast('⚠ Chưa lưu được task: ' + e.message + ' — bấm "Thử lại" trên dòng task', 'err');
+  }
+  renderWeekTasks();
+}
 
-// ---- Modal thêm task tuần ----
 const wtOverlay = document.getElementById('wtOverlay');
 document.getElementById('wtAddBtn').addEventListener('click', () => {
-  document.getElementById('wtModalResult').style.display = 'none';
+  if (!requireMe()) return;
   document.getElementById('wtTitle').value = '';
   document.getElementById('wtDeadline').value = '';
   document.getElementById('wtNotes').value = '';
   document.getElementById('wtChannel').value = 'ALL';
-  // ✅ v2: sinh id CỐ ĐỊNH cho phiên tạo task này — nếu lần bấm Lưu đầu
-  // tiên bị lỗi/chậm, bấm Lưu lại sẽ CẬP NHẬT cùng 1 dòng thay vì tạo
-  // thêm dòng mới trùng lặp.
   document.getElementById('wtTaskId').value = 't' + Date.now();
   const chips = document.getElementById('wtPicChips');
-  chips.innerHTML = (STATE.users || []).map(u =>
+  chips.innerHTML = (STATE.users || []).filter(u => u.status === 'Active' || !u.status).map(u =>
     `<div class="pic-chip" data-uid="${esc(u.id)}"><span class="av">${esc(u.initials || (u.name || '?')[0])}</span>${esc(u.name)}</div>`).join('');
   chips.querySelectorAll('.pic-chip').forEach(ch => ch.addEventListener('click', () => ch.classList.toggle('sel')));
   wtOverlay.classList.add('open');
+  setTimeout(() => document.getElementById('wtTitle').focus(), 50);
 });
-document.getElementById('wtCancel').addEventListener('click', () => { if (!window._wtSaving) wtOverlay.classList.remove('open'); });
-// ✅ v2: không cho đóng modal bằng cách bấm ra ngoài khi đang lưu — đây
-// chính là nguyên nhân hay gặp nhất khiến 1 lần bấm ra 2-3 task giống
-// nhau (đóng modal giữa chừng rồi mở lại bấm tiếp trong khi request cũ
-// vẫn đang chạy).
-wtOverlay.addEventListener('click', e => { if (e.target === wtOverlay && !window._wtSaving) wtOverlay.classList.remove('open'); });
+document.getElementById('wtCancel').addEventListener('click', () => wtOverlay.classList.remove('open'));
+wtOverlay.addEventListener('click', e => { if (e.target === wtOverlay) wtOverlay.classList.remove('open'); });
 
-document.getElementById('wtSubmit').addEventListener('click', async () => {
+document.getElementById('wtSubmit').addEventListener('click', () => {
+  const m = requireMe(); if (!m) return;
   const title = document.getElementById('wtTitle').value.trim();
   if (!title) { toast('Vui lòng nhập nội dung công việc', 'err'); return; }
   const pics = [...document.querySelectorAll('#wtPicChips .pic-chip.sel')].map(c => c.dataset.uid);
   if (!pics.length) { toast('Chọn ít nhất 1 người phụ trách', 'err'); return; }
   const wk = (STATE.selectedWeek && STATE.selectedWeek !== WEEK_UNSET) ? STATE.selectedWeek : STATE.currentWeek;
   const taskId = document.getElementById('wtTaskId').value || ('t' + Date.now());
+  if (_findTaskAnyWeek(taskId)) { wtOverlay.classList.remove('open'); return; } // chặn bấm Lưu 2 lần
+  const deadline = document.getElementById('wtDeadline').value || '';
   const data = {
-    id: taskId,
-    title: title,
-    customer_id: '',
+    id: taskId, title, customer_id: '',
     channel: document.getElementById('wtChannel').value || 'ALL',
-    pic_ids: pics,
-    flow_name: 'General Task',
-    status: 'todo',
-    step: '',
-    deadline: document.getElementById('wtDeadline').value || '',
+    pic_ids: pics, flow_name: 'General Task', status: 'todo', step: '', deadline,
     notes: document.getElementById('wtNotes').value.trim(),
     subtasks: [],
-    comments: [{ id: Date.now(), text: '📝 Tạo trong biên bản họp tuần ' + wk + ' — ' + CONFIG.MY_NAME, author: 'System', time: new Date().toISOString(), isSystem: true }],
-    product_ids: [],
-    created_by: CONFIG.MY_USER_ID,
-    outcome: '', done_by: '', cancel_reason: '',
+    comments: [{ id: Date.now(), text: '📝 Tạo trong biên bản họp tuần ' + wk + ' — ' + m.name, author: 'System', time: new Date().toISOString(), isSystem: true }],
+    product_ids: [], created_by: m.id, outcome: '', done_by: '', cancel_reason: '',
     meeting_id: (STATE.meetings[0] ? STATE.meetings[0].id : ''),
-    week_no: wk,
-    last_reviewed_meeting_id: '',
-    carry_over_count: 0,
-    created_at: new Date().toISOString(),
-    updated_at: new Date().toISOString(),
+    week_no: wk, last_reviewed_meeting_id: '', carry_over_count: 0,
+    created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
   };
-  const btn = document.getElementById('wtSubmit');
-  btn.disabled = true; btn.textContent = 'Đang lưu…'; window._wtSaving = true;
-  try {
-    const res = await apiWrite({ action: 'upsert', sheet: 'Tasks', data });
-    if (!res.ok) throw new Error(res.error || 'Lỗi không xác định');
-    _wtInjectNewTask(data, wk);
-    wtOverlay.classList.remove('open');
-    toast('Đã thêm task ✓');
-  } catch (e) {
-    const rb = document.getElementById('wtModalResult');
-    rb.style.display = 'block'; rb.innerHTML = '⚠ ' + e.message + ' — bấm Lưu lại để thử tiếp, sẽ KHÔNG tạo trùng.';
-  } finally {
-    btn.disabled = false; btn.textContent = '💾 Lưu'; window._wtSaving = false;
-  }
+  const full = _wtInjectNewTask(data, wk);
+  full._notify = notifList(pics, '📋 Task mới', m.name + ' giao: "' + title + '"' + (deadline ? ' — hạn ' + fmtVN(deadline) : ''), taskId);
+  wtOverlay.classList.remove('open');
+  wtSaveNew(full);
 });
 
 // ============================================================
-// ✅ v12 — VIỆC CẦN LÀM TRONG LEAD (chỉ đọc — sửa ở tab CRM Chào hàng)
+// VIỆC CẦN LÀM TRONG LEAD (chỉ đọc)
 // ============================================================
 function renderLeadTasks() {
   const wrap = document.getElementById('leadTasksWrap');
@@ -1401,30 +1280,24 @@ function renderLeadTasks() {
     if (a.done !== b.done) return a.done ? 1 : -1;
     return (a.deadline || '9999') < (b.deadline || '9999') ? -1 : 1;
   });
-  if (!list.length) {
-    wrap.innerHTML = '<div class="empty-note">Chưa có việc nào được gắn trong lead. Mở tab <b>CRM Chào hàng</b> → chọn lead → khối <b>Việc cần làm</b>.</div>';
-    return;
-  }
+  if (!list.length) { wrap.innerHTML = '<div class="empty-note">Chưa có việc nào được gắn trong lead. Mở tab <b>CRM Chào hàng</b> → chọn lead → khối <b>Việc cần làm</b>.</div>'; return; }
   const ov = list.filter(x => x.overdue).length;
   const dn = list.filter(x => x.done).length;
   wrap.innerHTML = `<div style="font-size:12px;color:#8A8577;margin-bottom:10px;font-family:'IBM Plex Mono',monospace;">
-      ${list.length} việc · ${dn} xong · ${ov ? '<b style="color:var(--red)">' + ov + ' quá hạn</b>' : '0 quá hạn'}
-    </div>` +
+      ${list.length} việc · ${dn} xong · ${ov ? '<b style="color:var(--red)">' + ov + ' quá hạn</b>' : '0 quá hạn'}</div>` +
     list.map(x => `<div class="lt-row">
       <span style="flex-shrink:0;">${x.done ? '✅' : (x.overdue ? '⚠️' : '🕐')}</span>
-      <div class="tx ${x.done ? 'strike' : ''}">
-        ${esc(x.title)}
+      <div class="tx ${x.done ? 'strike' : ''}">${esc(x.title)}
         <div style="margin-top:3px;"><span class="lead">${esc(x.lead_name)}</span>
           <span style="font-size:11px;color:#8A8577;"> · ${esc(x.channel || '')} · ${esc(x.lead_stage || '')}</span></div>
       </div>
       <span style="font-size:11px;color:#8A8577;white-space:nowrap;">👤 ${esc(x.pic_name)}</span>
-      <span style="font-size:11px;white-space:nowrap;color:${x.overdue ? 'var(--red)' : '#8A8577'};font-weight:${x.overdue ? '600' : '400'};">
-        ${x.deadline ? '📅 ' + fmtVN(x.deadline) : '—'}</span>
+      <span style="font-size:11px;white-space:nowrap;color:${x.overdue ? 'var(--red)' : '#8A8577'};font-weight:${x.overdue ? '600' : '400'};">${x.deadline ? '📅 ' + fmtVN(x.deadline) : '—'}</span>
     </div>`).join('');
 }
 
 // ============================================================
-// ✅ BOD MEETING MINUTES — tách riêng khỏi Weekly Team Tracker
+// BOD MEETING MINUTES
 // ============================================================
 const BOD_CLOSED = ['Done', 'Cancelled', 'Hoàn thành', 'Huỷ'];
 window._bodCmtOpen = window._bodCmtOpen || new Set();
@@ -1438,7 +1311,6 @@ function isOverdueBOD(t) {
   if (!t.deadline || BOD_CLOSED.includes(String(t.status || '').trim())) return false;
   return new Date(t.deadline) < new Date(new Date().toDateString());
 }
-
 function renderBODKPIs() {
   const t = STATE.bodTotals;
   document.getElementById('bodKpiTotal').textContent = t.total;
@@ -1450,40 +1322,36 @@ function renderBODKPIs() {
 function renderBODTasks() {
   const wrap = document.getElementById('bodTasksWrap');
   const tasks = STATE.bodTasks || [];
-  if (!tasks.length) {
-    wrap.innerHTML = '<div class="empty-note">Chưa có việc cần làm nào. Bấm "+ Thêm việc cần làm" để tạo.</div>';
-    return;
-  }
+  if (!tasks.length) { wrap.innerHTML = '<div class="empty-note">Chưa có việc cần làm nào. Bấm "+ Thêm việc cần làm" để tạo.</div>'; return; }
   const sorted = [...tasks].sort((a, b) => {
     const aClosed = BOD_CLOSED.includes(String(a.status || '').trim());
     const bClosed = BOD_CLOSED.includes(String(b.status || '').trim());
     if (aClosed !== bClosed) return aClosed ? 1 : -1;
-    return (a.deadline || '9999-99-99').localeCompare(b.deadline || '9999-99-99');
+    return String(a.deadline || '9999-99-99').localeCompare(String(b.deadline || '9999-99-99'));
   });
   wrap.innerHTML = sorted.map(renderBODTaskRow).join('');
-
-  wrap.querySelectorAll('.bod-check').forEach(cb => cb.addEventListener('change', () => toggleBODDone(cb.dataset.id, cb.checked, cb)));
-  wrap.querySelectorAll('.bod-edit-btn').forEach(b => b.addEventListener('click', () => openBODTaskModal(b.dataset.id)));
-  wrap.querySelectorAll('.bod-cancel-btn').forEach(b => b.addEventListener('click', () => cancelBODTask(b.dataset.id, b)));
-  wrap.querySelectorAll('.bod-cmt-btn').forEach(b => b.addEventListener('click', () => {
+  const on = (sel, ev, fn) => wrap.querySelectorAll(sel).forEach(el => el.addEventListener(ev, () => fn(el)));
+  on('.bod-check', 'change', cb => toggleBODDone(cb.dataset.id, cb.checked, cb));
+  on('.bod-edit-btn', 'click', b => openBODTaskModal(b.dataset.id));
+  on('.bod-cancel-btn', 'click', b => cancelBODTask(b.dataset.id, b));
+  on('.bod-retry', 'click', b => { const t = STATE.bodTasks.find(x => String(x.id) === String(b.dataset.id)); if (t) bodSaveRemote(t); });
+  on('.bod-cmt-btn', 'click', b => {
     const key = String(b.dataset.id);
     const set = b.dataset.p === 'sub' ? window._bodSubOpen : window._bodCmtOpen;
     if (set.has(key)) set.delete(key); else set.add(key);
     renderBODTasks();
-  }));
-  wrap.querySelectorAll('.bod-cmt-send').forEach(b => b.addEventListener('click', () => postBODComment(b.dataset.id, b)));
-  wrap.querySelectorAll('.bod-cmt-inp').forEach(inp => inp.addEventListener('keydown', e => {
-    if (e.key === 'Enter') postBODComment(inp.dataset.id, inp);
-  }));
-  wrap.querySelectorAll('.bod-cmtedit-btn').forEach(b => b.addEventListener('click', () => { const k = b.dataset.id + ':' + b.dataset.cid; window._bodCmtEdit.has(k) ? window._bodCmtEdit.delete(k) : window._bodCmtEdit.add(k); renderBODTasks(); }));
-  wrap.querySelectorAll('.bod-cmtedit-save').forEach(b => b.addEventListener('click', () => editBODComment(b.dataset.id, b.dataset.cid, b)));
-  wrap.querySelectorAll('.bod-cmtdel').forEach(b => b.addEventListener('click', () => delBODComment(b.dataset.id, b.dataset.cid, b)));
-  wrap.querySelectorAll('.bod-subchk').forEach(cb => cb.addEventListener('change', () => bodToggleSub(cb.dataset.id, cb.dataset.sid, cb.checked, cb)));
-  wrap.querySelectorAll('.bod-subadd').forEach(b => b.addEventListener('click', () => bodAddSub(b.dataset.id, b)));
+  });
+  on('.bod-cmt-send', 'click', b => postBODComment(b.dataset.id, b));
+  wrap.querySelectorAll('.bod-cmt-inp').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') postBODComment(inp.dataset.id, inp); }));
+  on('.bod-cmtedit-btn', 'click', b => { const k = b.dataset.id + ':' + b.dataset.cid; window._bodCmtEdit.has(k) ? window._bodCmtEdit.delete(k) : window._bodCmtEdit.add(k); renderBODTasks(); });
+  on('.bod-cmtedit-save', 'click', b => editBODComment(b.dataset.id, b.dataset.cid, b));
+  on('.bod-cmtdel', 'click', b => delBODComment(b.dataset.id, b.dataset.cid, b));
+  on('.bod-subchk', 'change', cb => bodToggleSub(cb.dataset.id, cb.dataset.sid, cb.checked, cb));
+  on('.bod-subadd', 'click', b => bodAddSub(b.dataset.id, b));
   wrap.querySelectorAll('.bod-subinp').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') bodAddSub(inp.dataset.id, inp); }));
-  wrap.querySelectorAll('.bod-subedit-btn').forEach(b => b.addEventListener('click', () => { const k = b.dataset.id + ':' + b.dataset.sid; window._bodSubEdit.has(k) ? window._bodSubEdit.delete(k) : window._bodSubEdit.add(k); renderBODTasks(); }));
-  wrap.querySelectorAll('.bod-subedit-save').forEach(b => b.addEventListener('click', () => bodEditSub(b.dataset.id, b.dataset.sid, b)));
-  wrap.querySelectorAll('.bod-subdel').forEach(b => b.addEventListener('click', () => bodDelSub(b.dataset.id, b.dataset.sid, b)));
+  on('.bod-subedit-btn', 'click', b => { const k = b.dataset.id + ':' + b.dataset.sid; window._bodSubEdit.has(k) ? window._bodSubEdit.delete(k) : window._bodSubEdit.add(k); renderBODTasks(); });
+  on('.bod-subedit-save', 'click', b => bodEditSub(b.dataset.id, b.dataset.sid, b));
+  on('.bod-subdel', 'click', b => bodDelSub(b.dataset.id, b.dataset.sid, b));
 }
 
 function renderBODTaskRow(t) {
@@ -1496,33 +1364,34 @@ function renderBODTaskRow(t) {
   const subDone = subs.filter(s => s.done === true || s.done === 'true').length;
   const cmtOpen = window._bodCmtOpen.has(String(t.id));
   const subOpen = window._bodSubOpen.has(String(t.id));
-  return `<div class="bod-row">
+  const busy = t._pending || t._failed;
+  return `<div class="bod-row ${busy ? 'pend' : ''}">
     <div class="bod-row-main">
-      <input type="checkbox" class="bod-check" data-id="${esc(t.id)}" ${isDone ? 'checked' : ''} ${isCancelled ? 'disabled' : ''}>
+      <input type="checkbox" class="bod-check" data-id="${esc(t.id)}" ${isDone ? 'checked' : ''} ${(isCancelled || busy) ? 'disabled' : ''}>
       <div class="bod-row-body">
         <div class="bod-title ${isDone || isCancelled ? 'done' : ''}">${esc(t.title || '(không tên)')} ${isCancelled ? '<span style="color:var(--red);font-weight:600;">— Đã huỷ' + (t.cancel_reason ? ': ' + esc(t.cancel_reason) : '') + '</span>' : ''}</div>
         <div class="bod-meta">
+          ${t._pending ? '<span>⏳ đang lưu…</span>' : ''}
+          ${t._failed ? `<button class="retry-btn bod-retry" data-id="${esc(t.id)}">⚠ Chưa lưu — Thử lại</button>` : ''}
           <span>👤 ${esc(t.pic_name || '—')}</span>
           ${t.deadline ? `<span class="${ov ? 'ov' : ''}">${ov ? '⚠ ' : ''}📅 ${fmtVN(t.deadline)}</span>` : ''}
           ${co >= 2 ? `<span class="badge ${co >= 3 ? 'co3' : 'co2'}">×${co} carry-over</span>` : ''}
           ${subs.length ? `<span>☑ ${subDone}/${subs.length} subtask</span>` : ''}
-          <button class="bod-cmt-btn" data-id="${esc(t.id)}" data-p="sub">➕ subtask</button>
-          <button class="bod-cmt-btn" data-id="${esc(t.id)}" data-p="cmt">💬 ${cms.length || ''}</button>
+          ${busy ? '' : `<button class="bod-cmt-btn" data-id="${esc(t.id)}" data-p="sub">➕ subtask</button>
+          <button class="bod-cmt-btn" data-id="${esc(t.id)}" data-p="cmt">💬 ${cms.length || ''}</button>`}
         </div>
         ${t.notes ? `<div class="bod-notes">${esc(t.notes)}</div>` : ''}
-        ${subOpen ? renderBODSubPanel(t, subs) : ''}
-        ${cmtOpen ? renderBODCommentThread(t, cms) : ''}
+        ${subOpen && !busy ? renderBODSubPanel(t, subs) : ''}
+        ${cmtOpen && !busy ? renderBODCommentThread(t, cms) : ''}
       </div>
       <div class="bod-row-actions">
-        <button class="bod-edit-btn" data-id="${esc(t.id)}" title="Sửa">✏️</button>
-        ${!isDone && !isCancelled ? `<button class="bod-cancel-btn" data-id="${esc(t.id)}" title="Huỷ việc này">🚫</button>` : ''}
+        ${busy ? '' : `<button class="bod-edit-btn" data-id="${esc(t.id)}" title="Sửa">✏️</button>
+        ${!isDone && !isCancelled ? `<button class="bod-cancel-btn" data-id="${esc(t.id)}" title="Huỷ việc này">🚫</button>` : ''}`}
       </div>
     </div>
   </div>`;
 }
 
-// ✅ mới: subtask cho việc BOD — text + done, sửa/xoá được (đơn giản hơn
-// subtask của task tuần vì PIC của việc BOD vốn là 1 người/1 chữ tự do).
 function renderBODSubPanel(t, subs) {
   return `<div class="bod-sub-panel">
   ${subs.length ? subs.map(s => {
@@ -1573,10 +1442,6 @@ function renderBODCommentThread(t, cms) {
   </div>`;
 }
 
-// ✅ v2: dùng action 'patch' (chỉ field đổi) thay vì 'upsert' nguyên object,
-// render optimistic TRƯỚC khi await (giống bên team), và khi lỗi mới đồng
-// bộ lại toàn bộ BOD — trước đây các hàm này gọi refreshBODOnly() nhưng
-// hàm đó CHƯA TỪNG tồn tại nên UI không bao giờ tự cập nhật.
 async function bodPatch(t, fields, okMsg) {
   const res = await apiPatch('BODTasks', t.id, fields);
   if (!res || !res.ok) {
@@ -1588,42 +1453,44 @@ async function bodPatch(t, fields, okMsg) {
   if (st && okMsg) st.textContent = okMsg + ' · ' + new Date().toLocaleTimeString('vi-VN');
   return true;
 }
+function bodFind(id) { return STATE.bodTasks.find(x => String(x.id) === String(id)); }
+function _bodRecount() {
+  const ts = STATE.bodTasks || [];
+  STATE.bodTotals.total = ts.length;
+  STATE.bodTotals.open = ts.filter(t => !BOD_CLOSED.includes(String(t.status || '').trim())).length;
+  STATE.bodTotals.done = ts.filter(t => ['Done', 'Hoàn thành'].includes(String(t.status || '').trim())).length;
+}
 
 async function toggleBODDone(id, checked, cbEl) {
-  const t = STATE.bodTasks.find(x => String(x.id) === String(id));
-  if (!t) return;
+  const t = bodFind(id); if (!t) return;
+  if (!requireMe()) { renderBODTasks(); return; }
   t.status = checked ? 'Done' : 'Open';
-  renderBODTasks(); renderBODKPIs();
-  await withBusy(cbEl, () => bodPatch(t, { status: t.status }));
+  _bodRecount(); renderBODTasks(); renderBODKPIs();
+  await withBusy(cbEl, () => bodPatch(t, { status: t.status }, checked ? 'Đã hoàn thành việc BOD' : 'Đã mở lại việc BOD'));
 }
-
 async function cancelBODTask(id, btnEl) {
-  const t = STATE.bodTasks.find(x => String(x.id) === String(id));
-  if (!t) return;
+  const t = bodFind(id); if (!t) return;
+  if (!requireMe()) return;
   const reason = prompt('Lý do huỷ việc này (có thể bỏ trống):', '');
-  if (reason === null) return; // bấm Huỷ trên hộp thoại → không thực hiện
+  if (reason === null) return;
   t.status = 'Cancelled'; t.cancel_reason = reason;
-  renderBODTasks(); renderBODKPIs();
-  await withBusy(btnEl, () => bodPatch(t, { status: t.status, cancel_reason: reason }));
+  _bodRecount(); renderBODTasks(); renderBODKPIs();
+  await withBusy(btnEl, () => bodPatch(t, { status: t.status, cancel_reason: reason }, 'Đã huỷ việc BOD'));
 }
-
 async function postBODComment(id, ctrlEl) {
   const inp = document.querySelector('.bod-cmt-inp[data-id="' + id + '"]');
   if (!inp || !inp.value.trim()) return;
-  const t = STATE.bodTasks.find(x => String(x.id) === String(id));
-  if (!t) return;
+  const t = bodFind(id); if (!t) return;
+  if (!requireMe()) return;
   if (!Array.isArray(t.comments)) t.comments = [];
-  t.comments.push({ id: Date.now(), text: inp.value.trim(), author: CONFIG.MY_NAME, time: new Date().toISOString() });
+  t.comments.push({ id: Date.now(), text: inp.value.trim(), author: myName(), time: new Date().toISOString() });
   window._bodCmtOpen.add(String(id));
   renderBODTasks();
-  await withBusy(ctrlEl, () => bodPatch(t, { comments: t.comments }));
+  await withBusy(ctrlEl, () => bodPatch(t, { comments: t.comments }, 'Đã lưu ghi chú'));
 }
-// ✅ mới: sửa / xoá comment BOD
 async function editBODComment(id, cid, btnEl) {
-  const t = STATE.bodTasks.find(x => String(x.id) === String(id));
-  if (!t) return;
-  const c = (t.comments || []).find(x => String(x.id) === String(cid));
-  if (!c) return;
+  const t = bodFind(id); if (!t) return;
+  const c = (t.comments || []).find(x => String(x.id) === String(cid)); if (!c) return;
   const inp = document.getElementById('bce-' + id + '-' + cid);
   const newText = inp ? inp.value.trim() : '';
   if (!newText) { toast('Nội dung ghi chú không được để trống', 'err'); return; }
@@ -1633,17 +1500,14 @@ async function editBODComment(id, cid, btnEl) {
   await withBusy(btnEl, () => bodPatch(t, { comments: t.comments }));
 }
 async function delBODComment(id, cid, btnEl) {
-  const t = STATE.bodTasks.find(x => String(x.id) === String(id));
-  if (!t) return;
+  const t = bodFind(id); if (!t) return;
   if (!confirm('Xoá ghi chú này?')) return;
   t.comments = (t.comments || []).filter(x => String(x.id) !== String(cid));
   renderBODTasks();
   await withBusy(btnEl, () => bodPatch(t, { comments: t.comments }));
 }
-// ✅ mới: subtask cho việc BOD
 async function bodAddSub(id, ctrlEl) {
-  const t = STATE.bodTasks.find(x => String(x.id) === String(id));
-  if (!t) return;
+  const t = bodFind(id); if (!t) return;
   const inp = document.querySelector('.bod-subinp[data-id="' + id + '"]');
   const txt = inp && inp.value.trim();
   if (!txt) return;
@@ -1655,19 +1519,15 @@ async function bodAddSub(id, ctrlEl) {
   await withBusy(ctrlEl, () => bodPatch(t, { subtasks: t.subtasks }));
 }
 async function bodToggleSub(id, sid, checked, cbEl) {
-  const t = STATE.bodTasks.find(x => String(x.id) === String(id));
-  if (!t) return;
-  const s = (t.subtasks || []).find(x => String(x.id) === String(sid));
-  if (!s) return;
+  const t = bodFind(id); if (!t) return;
+  const s = (t.subtasks || []).find(x => String(x.id) === String(sid)); if (!s) return;
   s.done = !!checked;
   renderBODTasks();
   await withBusy(cbEl, () => bodPatch(t, { subtasks: t.subtasks }));
 }
 async function bodEditSub(id, sid, btnEl) {
-  const t = STATE.bodTasks.find(x => String(x.id) === String(id));
-  if (!t) return;
-  const s = (t.subtasks || []).find(x => String(x.id) === String(sid));
-  if (!s) return;
+  const t = bodFind(id); if (!t) return;
+  const s = (t.subtasks || []).find(x => String(x.id) === String(sid)); if (!s) return;
   const inp = document.getElementById('bse-' + id + '-' + sid);
   const newText = inp ? inp.value.trim() : '';
   if (!newText) { toast('Nội dung subtask không được để trống', 'err'); return; }
@@ -1677,8 +1537,7 @@ async function bodEditSub(id, sid, btnEl) {
   await withBusy(btnEl, () => bodPatch(t, { subtasks: t.subtasks }));
 }
 async function bodDelSub(id, sid, btnEl) {
-  const t = STATE.bodTasks.find(x => String(x.id) === String(id));
-  if (!t) return;
+  const t = bodFind(id); if (!t) return;
   if (!confirm('Xoá subtask này?')) return;
   t.subtasks = (t.subtasks || []).filter(x => String(x.id) !== String(sid));
   renderBODTasks();
@@ -1688,62 +1547,63 @@ async function bodDelSub(id, sid, btnEl) {
 function renderBODMeetingLog() {
   const wrap = document.getElementById('bodMeetingLog');
   const meetings = STATE.bodMeetings || [];
-  if (!meetings.length) {
-    wrap.innerHTML = '<div class="empty-note">Chưa có biên bản họp BOD nào. Bấm "+ Bắt đầu họp BOD" để tạo.</div>';
-    return;
-  }
+  if (!meetings.length) { wrap.innerHTML = '<div class="empty-note">Chưa có biên bản họp BOD nào. Bấm "+ Bắt đầu họp BOD" để tạo.</div>'; return; }
   wrap.innerHTML = meetings.map((m, i) => {
     const attendees = Array.isArray(m.attendees) ? m.attendees.join(', ') : (m.attendees || '—');
     return `<div class="meeting-item">
-      <div class="meeting-head" data-idx="${i}">
-        <span class="wk">${fmtVN(m.meeting_date)}</span>
-        <span class="date">${attendees}</span>
-      </div>
+      <div class="meeting-head" data-idx="${i}"><span class="wk">${fmtVN(m.meeting_date)}</span><span class="date">${esc(attendees)}</span></div>
       <div class="meeting-body" id="bmbody-${i}">
-        <div class="row"><div class="k">Quyết định chính</div>${m.key_decisions || '—'}</div>
-        <div class="row"><div class="k">Tạo bởi</div>${m.created_by || '—'}</div>
-      </div>
-    </div>`;
+        <div class="row"><div class="k">Quyết định chính</div>${esc(m.key_decisions || '—')}</div>
+        <div class="row"><div class="k">Tạo bởi</div>${esc(m.created_by || '—')}</div>
+      </div></div>`;
   }).join('');
-  wrap.querySelectorAll('.meeting-head').forEach(h => {
-    h.addEventListener('click', () => {
-      document.getElementById('bmbody-' + h.dataset.idx).classList.toggle('open');
-    });
-  });
+  wrap.querySelectorAll('.meeting-head').forEach(h => h.addEventListener('click', () => document.getElementById('bmbody-' + h.dataset.idx).classList.toggle('open')));
 }
 
-// ---------- BOD Task modal (thêm/sửa) ----------
+// ✅ v4: lưu ngầm việc BOD — hiện ngay, lỗi → nút "Thử lại" (cùng id, không trùng)
+async function bodSaveRemote(obj) {
+  obj._pending = true; obj._failed = false; renderBODTasks();
+  try {
+    const res = await apiWrite({ action: 'upsert', sheet: 'BODTasks', data: stripPrivate(obj) });
+    if (!res || !res.ok) throw new Error((res && res.error) || 'Lỗi không xác định');
+    obj._pending = false;
+    toast(obj._isNew ? 'Đã lưu việc cần làm ✓' : 'Đã cập nhật ✓');
+    obj._isNew = false;
+  } catch (e) {
+    obj._pending = false; obj._failed = true;
+    toast('⚠ Chưa lưu được: ' + e.message + ' — bấm "Thử lại" trên dòng việc', 'err');
+  }
+  renderBODTasks();
+}
+
 function openBODTaskModal(editId) {
-  const t = editId ? STATE.bodTasks.find(x => String(x.id) === String(editId)) : null;
+  if (!requireMe()) return;
+  const t = editId ? bodFind(editId) : null;
   document.getElementById('bodTaskModalTitle').textContent = t ? 'Sửa việc cần làm' : 'Thêm việc cần làm';
-  // ✅ v2: id cố định ngay khi mở modal (kể cả tạo mới) — bấm Lưu lại sau
-  // lỗi/chậm sẽ cập nhật cùng dòng, không tạo trùng.
   document.getElementById('bodTaskId').value = t ? t.id : ('bt' + Date.now());
   document.getElementById('bodTaskTitle').value = t ? (t.title || '') : '';
-  document.getElementById('bodTaskPic').value = t ? (t.pic_name || CONFIG.MY_NAME) : CONFIG.MY_NAME;
-  document.getElementById('bodTaskDeadline').value = t ? (t.deadline || '') : '';
+  document.getElementById('bodTaskPic').value = t ? (t.pic_name || myName()) : myName();
+  document.getElementById('bodTaskDeadline').value = t ? String(t.deadline || '').slice(0, 10) : '';
   document.getElementById('bodTaskNotes').value = t ? (t.notes || '') : '';
-  document.getElementById('bodTaskModalResult').style.display = 'none';
   bodTaskOverlay.classList.add('open');
+  setTimeout(() => document.getElementById('bodTaskTitle').focus(), 50);
 }
 
 const bodTaskOverlay = document.getElementById('bodTaskOverlay');
 document.getElementById('addBODTaskBtn').addEventListener('click', () => openBODTaskModal(null));
-document.getElementById('bodTaskCancelModal').addEventListener('click', () => { if (!window._bodTaskSaving) bodTaskOverlay.classList.remove('open'); });
-bodTaskOverlay.addEventListener('click', e => { if (e.target === bodTaskOverlay && !window._bodTaskSaving) bodTaskOverlay.classList.remove('open'); });
-document.getElementById('bodPicMeBtn').addEventListener('click', () => {
-  document.getElementById('bodTaskPic').value = CONFIG.MY_NAME;
-});
+document.getElementById('bodTaskCancelModal').addEventListener('click', () => bodTaskOverlay.classList.remove('open'));
+bodTaskOverlay.addEventListener('click', e => { if (e.target === bodTaskOverlay) bodTaskOverlay.classList.remove('open'); });
+document.getElementById('bodPicMeBtn').addEventListener('click', () => { document.getElementById('bodTaskPic').value = myName(); });
 
-document.getElementById('bodTaskSubmit').addEventListener('click', async () => {
+document.getElementById('bodTaskSubmit').addEventListener('click', () => {
+  if (!requireMe()) return;
   const title = document.getElementById('bodTaskTitle').value.trim();
   if (!title) { toast('Vui lòng nhập nội dung công việc', 'err'); return; }
   const editId = document.getElementById('bodTaskId').value;
-  const existing = editId ? STATE.bodTasks.find(x => String(x.id) === String(editId)) : null;
+  const existing = editId ? bodFind(editId) : null;
   const data = {
-    id: editId,
-    title,
-    pic_name: document.getElementById('bodTaskPic').value.trim() || CONFIG.MY_NAME,
+    id: editId, title,
+    pic_name: document.getElementById('bodTaskPic').value.trim() || myName(),
     deadline: document.getElementById('bodTaskDeadline').value || '',
     notes: document.getElementById('bodTaskNotes').value.trim(),
     status: existing ? existing.status : 'Open',
@@ -1753,46 +1613,35 @@ document.getElementById('bodTaskSubmit').addEventListener('click', async () => {
     meeting_id: existing ? (existing.meeting_id || '') : (STATE.bodMeetings[0] ? STATE.bodMeetings[0].id : ''),
     carry_over_count: existing ? (existing.carry_over_count || 0) : 0,
     last_reviewed_meeting_id: existing ? (existing.last_reviewed_meeting_id || '') : '',
-    created_by: existing ? (existing.created_by || CONFIG.MY_NAME) : CONFIG.MY_NAME,
+    created_by: existing ? (existing.created_by || myName()) : myName(),
     created_at: existing ? (existing.created_at || new Date().toISOString()) : new Date().toISOString(),
   };
-  const btn = document.getElementById('bodTaskSubmit');
-  btn.disabled = true; btn.textContent = 'Đang lưu…'; window._bodTaskSaving = true;
-  try {
-    const res = await apiWrite({ action: 'upsert', sheet: 'BODTasks', data });
-    if (!res.ok) throw new Error(res.error || 'Lỗi không xác định');
-    // ✅ chèn/cập nhật ngay vào state cục bộ — hiện ngay, không cần F5
-    if (existing) Object.assign(existing, data);
-    else { STATE.bodTasks.push(data); STATE.bodTotals.total++; STATE.bodTotals.open++; }
-    bodTaskOverlay.classList.remove('open');
-    renderBODKPIs(); renderBODTasks();
-    toast(existing ? 'Đã cập nhật ✓' : 'Đã thêm việc cần làm ✓');
-  } catch (e) {
-    const rb = document.getElementById('bodTaskModalResult');
-    rb.style.display = 'block'; rb.innerHTML = '⚠ ' + e.message + ' — bấm Lưu lại để thử tiếp, sẽ KHÔNG tạo trùng.';
-  } finally {
-    btn.disabled = false; btn.textContent = '💾 Lưu'; window._bodTaskSaving = false;
-  }
+  let obj;
+  if (existing) { Object.assign(existing, data); obj = existing; }
+  else { obj = Object.assign({ _isNew: true }, data); STATE.bodTasks.push(obj); }
+  _bodRecount();
+  bodTaskOverlay.classList.remove('open');
+  renderBODKPIs();
+  bodSaveRemote(obj);   // hiện ngay, lưu ngầm
 });
 
-// ---------- BOD Meeting modal (bắt đầu họp BOD) ----------
 const bodOverlay = document.getElementById('bodOverlay');
 document.getElementById('startBODMeetingBtn').addEventListener('click', () => {
+  if (!requireMe()) return;
   document.getElementById('bodModalResult').style.display = 'none';
-  document.getElementById('bodDate').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('bodDate').value = todayStr();
   document.getElementById('bodAttendees').value = '';
   document.getElementById('bodDecisions').value = '';
-  document.getElementById('bodCreatedBy').value = CONFIG.MY_NAME;
+  document.getElementById('bodCreatedBy').value = myName();
   bodOverlay.classList.add('open');
 });
 document.getElementById('bodCancelModal').addEventListener('click', () => { if (!window._bodMeetingSaving) bodOverlay.classList.remove('open'); });
 bodOverlay.addEventListener('click', e => { if (e.target === bodOverlay && !window._bodMeetingSaving) bodOverlay.classList.remove('open'); });
-
 document.getElementById('bodSubmitMeeting').addEventListener('click', async () => {
   const meeting_date = document.getElementById('bodDate').value || undefined;
   const attendees = document.getElementById('bodAttendees').value.split(',').map(s => s.trim()).filter(Boolean);
   const key_decisions = document.getElementById('bodDecisions').value.trim();
-  const created_by = document.getElementById('bodCreatedBy').value.trim() || CONFIG.MY_NAME;
+  const created_by = document.getElementById('bodCreatedBy').value.trim() || myName();
   const btn = document.getElementById('bodSubmitMeeting');
   const resultBox = document.getElementById('bodModalResult');
   btn.disabled = true; btn.textContent = 'Đang xử lý…'; window._bodMeetingSaving = true;
@@ -1800,24 +1649,22 @@ document.getElementById('bodSubmitMeeting').addEventListener('click', async () =
     const res = await apiWrite({ action: 'startBODMeeting', data: { meeting_date, attendees, key_decisions, created_by } });
     if (!res.ok) throw new Error(res.error || 'Lỗi không xác định');
     resultBox.style.display = 'block';
-    resultBox.innerHTML = `✅ Đã tạo họp BOD ngày <b>${fmtVN(res.meeting.meeting_date)}</b>.<br>
-      ${res.carried_over_count} việc chưa Done được đánh dấu carry-over.`;
+    resultBox.innerHTML = `✅ Đã tạo họp BOD ngày <b>${fmtVN(res.meeting.meeting_date)}</b>.<br>${res.carried_over_count} việc chưa Done được đánh dấu carry-over.`;
     await refreshBODOnly();
   } catch (e) {
-    resultBox.style.display = 'block';
-    resultBox.innerHTML = '⚠ ' + e.message;
+    resultBox.style.display = 'block'; resultBox.innerHTML = '⚠ ' + esc(e.message);
   } finally {
     btn.disabled = false; btn.textContent = 'Tạo & Quét carry-over'; window._bodMeetingSaving = false;
   }
 });
 
-// ---------- View tab switcher ----------
+// ---------- View tab switcher (✅ v4: nhớ tab sau refresh) ----------
 const tabTeamBtn = document.getElementById('tabTeamBtn');
 const tabBODBtn = document.getElementById('tabBODBtn');
 const teamViewEl = document.getElementById('teamView');
 const bodViewEl = document.getElementById('bodView');
 function switchView(view) {
-  const isTeam = view === 'team';
+  const isTeam = view !== 'bod';
   teamViewEl.style.display = isTeam ? 'block' : 'none';
   bodViewEl.style.display = isTeam ? 'none' : 'block';
   tabTeamBtn.classList.toggle('active', isTeam);
@@ -1825,28 +1672,38 @@ function switchView(view) {
   document.getElementById('startMeetingBtn').style.display = isTeam ? 'inline-flex' : 'none';
   document.getElementById('addBODTaskBtn').style.display = isTeam ? 'none' : 'inline-flex';
   document.getElementById('startBODMeetingBtn').style.display = isTeam ? 'none' : 'inline-flex';
+  try { localStorage.setItem('dgm_dash_view', isTeam ? 'team' : 'bod'); } catch (e) {}
+  try { history.replaceState(null, '', '#' + (isTeam ? 'team' : 'bod')); } catch (e) {}
 }
 tabTeamBtn.addEventListener('click', () => switchView('team'));
 tabBODBtn.addEventListener('click', () => switchView('bod'));
-switchView('team');
+(function initView() {
+  let v = 'team';
+  try {
+    const h = (location.hash || '').replace('#', '');
+    v = (h === 'bod' || h === 'team') ? h : (localStorage.getItem('dgm_dash_view') || 'team');
+  } catch (e) {}
+  switchView(v);
+})();
 
 // ---------- Modal: start meeting ----------
 const overlay = document.getElementById('overlay');
 document.getElementById('startMeetingBtn').addEventListener('click', () => {
+  if (!requireMe()) return;
   document.getElementById('modalResult').style.display = 'none';
   document.getElementById('fAttendeesExtra').value = '';
-  renderAttendeeChips(); // reset lựa chọn mỗi lần mở modal
+  document.getElementById('fCreatedBy').value = myName();
+  renderAttendeeChips();
   overlay.classList.add('open');
 });
 document.getElementById('cancelModal').addEventListener('click', () => { if (!window._meetingSaving) overlay.classList.remove('open'); });
 overlay.addEventListener('click', e => { if (e.target === overlay && !window._meetingSaving) overlay.classList.remove('open'); });
-
 document.getElementById('submitMeeting').addEventListener('click', async () => {
   const chipNames = [...document.querySelectorAll('#attendeeChips .pic-chip.sel')].map(c => c.dataset.name);
   const extraNames = document.getElementById('fAttendeesExtra').value.split(',').map(s => s.trim()).filter(Boolean);
   const attendees = [...chipNames, ...extraNames];
   const key_decisions = document.getElementById('fDecisions').value.trim();
-  const created_by = document.getElementById('fCreatedBy').value.trim();
+  const created_by = document.getElementById('fCreatedBy').value.trim() || myName();
   const btn = document.getElementById('submitMeeting');
   const resultBox = document.getElementById('modalResult');
   btn.disabled = true; btn.textContent = 'Đang xử lý…'; window._meetingSaving = true;
@@ -1854,15 +1711,10 @@ document.getElementById('submitMeeting').addEventListener('click', async () => {
     const res = await apiWrite({ action: 'startMeeting', data: { attendees, key_decisions, created_by } });
     if (!res.ok) throw new Error(res.error || 'Lỗi không xác định');
     resultBox.style.display = 'block';
-    resultBox.innerHTML = `✅ Đã tạo họp tuần <b>${res.meeting.week_no}</b>.<br>
-      ${res.carried_over_count} task chưa Done được đánh dấu carry-over và sẵn sàng để review.`;
-    // ✅ v2: carry-over đụng nhiều task cùng lúc — cần tải lại đầy đủ, nhưng
-    // chỉ cần phần TEAM (BOD không bị ảnh hưởng bởi họp tuần) thay vì
-    // loadAll() gọi luôn cả bodStats không cần thiết.
+    resultBox.innerHTML = `✅ Đã tạo họp tuần <b>${esc(res.meeting.week_no)}</b>.<br>${res.carried_over_count} task chưa Done được đánh dấu carry-over và sẵn sàng để review.`;
     await refreshTeamOnly();
   } catch (e) {
-    resultBox.style.display = 'block';
-    resultBox.innerHTML = '⚠ ' + e.message;
+    resultBox.style.display = 'block'; resultBox.innerHTML = '⚠ ' + esc(e.message);
   } finally {
     btn.disabled = false; btn.textContent = 'Tạo & Quét carry-over'; window._meetingSaving = false;
   }
@@ -1870,22 +1722,16 @@ document.getElementById('submitMeeting').addEventListener('click', async () => {
 
 document.getElementById('refreshBtn').addEventListener('click', loadAll);
 
-// Nếu đang chạy nhúng trong index.html (iframe) thì ẩn nút "Về CRM" —
-// vì lúc đó chuyển tab đã có sẵn ở nav chính của CRM.
 if (window.self !== window.top) {
-  const backLink = document.querySelector('a[href="index.html"]');
+  const backLink = document.getElementById('backLink');
   if (backLink) backLink.style.display = 'none';
 }
 
-// ✅ v2: tự đồng bộ NHẸ khi quay lại tab sau một lúc (>90s) — để nhận
-// cập nhật từ đồng nghiệp khác mà không cần bấm "Làm mới" thủ công.
-// Không polling liên tục để tránh tốn quota Apps Script.
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && _lastSyncAt && (Date.now() - _lastSyncAt > 90000)) {
-    loadAll();
-  }
+  if (document.visibilityState === 'visible' && _lastSyncAt && (Date.now() - _lastSyncAt > 90000)) loadAll();
 });
 
+renderMeChip();
 loadAll();
 </script>
 </body>
